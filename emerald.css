@@ -616,8 +616,45 @@ button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-togg
 }
 .stage-link-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 25%, transparent); }
 
-/* ---------- Library camera ---------- */
-/* the camera: a round button floating above the tab bar, on the end side */
+/* ---------- Inside a folder: the files as a grid of cards ---------- */
+.file-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.file-card {
+  position: relative; overflow: hidden; border-radius: 20px; background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow);
+  animation: rise 0.5s var(--ease) both;
+}
+.file-card:nth-child(2) { animation-delay: 0.04s; } .file-card:nth-child(3) { animation-delay: 0.08s; } .file-card:nth-child(4) { animation-delay: 0.12s; }
+.file-card:nth-child(n+5) { animation-delay: 0.16s; }
+.file-card-link { display: flex; flex-direction: column; gap: 3px; padding: 8px 8px 12px; color: inherit; text-decoration: none; transition: transform 0.4s var(--spring); }
+.file-card-link:active { transform: scale(0.97); }
+.file-thumb {
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 7px; overflow: hidden; border-radius: 14px;
+  color: #FFFFFF; background: linear-gradient(150deg, var(--fa, #2BD48A), var(--fb, #0B7A50));
+}
+.file-thumb > .ic { width: 34px; height: 34px; opacity: 0.95; }
+.file-thumb b {
+  position: absolute; bottom: 8px; inset-inline-start: 8px; padding: 2px 8px; border-radius: var(--r-pill);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; background: rgba(0, 0, 0, 0.22);
+}
+.file-thumb.kind-lecture { --fa: #2BD48A; --fb: #0B7A50; }
+.file-thumb.kind-pdf { --fa: #FF7B6B; --fb: #B4322A; }
+.file-thumb.kind-image { --fa: #5C9BFF; --fb: #2049B0; }
+.file-thumb.kind-other { --fa: #22CDBB; --fb: #0B6F68; }
+.file-thumb.is-picture { color: var(--secondary); background: var(--field); }
+.file-thumb.is-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.file-name {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-inline: 4px;
+  font-size: 14.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere;
+}
+.file-meta { padding-inline: 4px; font-size: 12.5px; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-card-more {
+  position: absolute; top: 12px; inset-inline-end: 12px; margin: 0; width: 32px; height: 32px; min-height: 0;
+  color: #FFFFFF; background: rgba(0, 0, 0, 0.32); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.file-card-more .ic { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .file-card { animation: none; } }
+
+/* ---------- The camera: a round button floating above the tab bar ---------- */
 .camera-fab {
   position: fixed; z-index: 19; inset-inline-end: max(16px, calc(50% - 13rem));
   bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
@@ -625,37 +662,39 @@ button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-togg
   color: #FFFFFF; background: linear-gradient(150deg, #2BD48A, #0E8A5C 60%, #0A5E44);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 26px -8px rgba(16, 160, 100, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
   animation: fab-in 0.5s var(--spring) both 0.15s;
-  transition: transform 0.4s var(--spring), box-shadow 0.25s ease;
+  transition: transform 0.4s var(--spring);
   -webkit-tap-highlight-color: transparent;
 }
 .camera-fab .ic { width: 26px; height: 26px; }
-.camera-fab:hover { transform: translateY(-2px); }
 .camera-fab:active { transform: scale(0.9); }
 .camera-fab:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
 @keyframes fab-in { from { opacity: 0; transform: scale(0.4) rotate(-20deg); } }
 @media (prefers-reduced-motion: reduce) { .camera-fab { animation: none; } }
-/* room at the end of the list, so the button never covers the last item */
-#libraryList { padding-bottom: 76px; }
+#libraryList { padding-bottom: 76px; } /* the button never covers the last item */
+/* the photo sheet */
 .photo-sheet { max-height: 92vh; overflow-y: auto; }
 .photo-form { gap: 10px; }
 .photo-stage {
-  position: relative; display: grid; place-items: center; min-height: 180px; max-height: 46vh; overflow: hidden; border-radius: 16px;
-  background: repeating-conic-gradient(var(--field) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+  position: relative; display: grid; place-items: center; height: 38vh; min-height: 180px; overflow: hidden; border-radius: 16px; background: var(--field);
 }
-.photo-stage canvas { display: block; max-width: 100%; max-height: 46vh; width: auto; height: auto; border-radius: 12px; }
-.photo-busy {
-  position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: var(--r-pill);
-  font-size: 12.5px; color: #FFFFFF; background: rgba(0, 0, 0, 0.55);
+.photo-stage img { max-width: 100%; max-height: 100%; border-radius: 10px; transition: transform 0.35s var(--spring); }
+.photo-turn {
+  position: absolute; bottom: 10px; inset-inline-end: 10px; display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0;
+  border: 0; border-radius: 50%; color: #FFFFFF; background: rgba(0, 0, 0, 0.5); cursor: pointer;
 }
-.photo-busy[hidden] { display: none; }
-.photo-tools { display: flex; align-items: center; gap: 8px; }
-.photo-kinds { flex: 1; margin: 0; padding: 2px 0; }
-.photo-kinds .type-chip .ic { width: 15px; height: 15px; }
-.photo-turn { margin: 0; background: var(--field); }
-.photo-form select {
-  width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; font: inherit; font-size: 15px;
-  color: var(--label); background: var(--field);
+.photo-turn .ic { width: 20px; height: 20px; }
+.folder-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-folder {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; max-width: 100%; padding: 0 12px; border: 0; border-radius: 12px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--label); background: var(--field); cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px transparent; transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
+.pick-folder span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-folder .ic { width: 17px; height: 17px; flex: none; color: var(--fa, var(--secondary)); }
+.pick-folder[aria-checked="true"] { color: #FFFFFF; background: linear-gradient(150deg, var(--fa, var(--tint)), var(--fb, var(--tint))); }
+.pick-folder[aria-checked="true"] .ic { color: inherit; }
+.pick-new { color: var(--tint); background: color-mix(in srgb, var(--tint) 12%, transparent); }
+.pick-new .ic { color: var(--tint); }
 .photo-form .note-actions { flex-wrap: wrap; }
 .photo-again { gap: 6px; }
 .photo-again .ic { width: 16px; height: 16px; }

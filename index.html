@@ -36,9 +36,9 @@ html[data-theme="dark"] { background: #061411; }
 <link rel="preload" href="fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=2"><!-- Readex Pro, served from this site -->
-<link rel="stylesheet" href="emerald.css?v=19"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
-<script src="lang.js?v=58"></script>
-<script src="icons.js?v=53"></script>
+<link rel="stylesheet" href="emerald.css?v=21"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
+<script src="lang.js?v=60"></script>
+<script src="icons.js?v=55"></script>
 <script src="viewer.js?v=51"></script>
 <!-- local test: toy content, only on your own computer (localhost). It does nothing on the real site. -->
 <script>if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)) document.write('<script src="test-owner.js?v=6"><\/script>');</script>
@@ -760,78 +760,42 @@ async function removeItem(id) {
   saveLibrary(data);
 }
 
-// ----- The camera: a photo of a whiteboard or a notebook page, cleaned up and kept in the library -----
+// ----- The camera: a photo of a whiteboard or a notebook page, kept in a folder of the library -----
 const PHOTO_MAX = 2400; // the longest side of a saved photo, in pixels: sharp enough to read, small enough to keep many
-// The photo, turned and filtered, drawn on a canvas. kind: "original", "clear" (brighter, crisper) or "paper" (black on white)
-function drawPhoto(image, turns, kind, longest) {
+// The photo, turned and made no bigger than longest, on a canvas
+function drawPhoto(image, turns, longest) {
   const scale = Math.min(1, longest / Math.max(image.naturalWidth, image.naturalHeight));
   const w = Math.round(image.naturalWidth * scale), h = Math.round(image.naturalHeight * scale);
-  const sideways = turns % 2 === 1;
   const canvas = document.createElement("canvas");
-  canvas.width = sideways ? h : w; canvas.height = sideways ? w : h;
-  const context = canvas.getContext("2d", { willReadFrequently: kind !== "original" });
+  canvas.width = turns % 2 ? h : w; canvas.height = turns % 2 ? w : h;
+  const context = canvas.getContext("2d");
   context.translate(canvas.width / 2, canvas.height / 2);
   context.rotate(turns * Math.PI / 2);
   context.drawImage(image, -w / 2, -h / 2, w, h);
-  if (kind === "original") return canvas;
-  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-  const d = pixels.data;
-  // The light falling on the board or the page, part by part: the photo shrunk until the writing melts away, then grown back.
-  // Dividing by it takes out shadows and uneven light, so the background comes out evenly white.
-  let small = canvas;
-  while (small.width > 48 || small.height > 48) {
-    const next = document.createElement("canvas");
-    next.width = Math.max(1, Math.round(small.width / 2)); next.height = Math.max(1, Math.round(small.height / 2));
-    next.getContext("2d").drawImage(small, 0, 0, next.width, next.height);
-    small = next;
-  }
-  const light = document.createElement("canvas");
-  light.width = canvas.width; light.height = canvas.height;
-  const lightContext = light.getContext("2d", { willReadFrequently: true });
-  lightContext.imageSmoothingQuality = "high";
-  lightContext.drawImage(small, 0, 0, light.width, light.height);
-  const bg = lightContext.getImageData(0, 0, light.width, light.height).data;
-  const clamp = v => v <= 0 ? 0 : v >= 1 ? 1 : v;
-  for (let i = 0; i < d.length; i += 4) {
-    if (kind === "paper") {
-      // black writing on white paper
-      const seen = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
-      const under = Math.max(1, bg[i] * 0.3 + bg[i + 1] * 0.59 + bg[i + 2] * 0.11);
-      const v = Math.round(Math.pow(clamp((seen / under - 0.5) / 0.4), 1.4) * 255);
-      d[i] = d[i + 1] = d[i + 2] = v;
-    } else {
-      // the writing keeps its colour, the board turns white
-      for (let c = 0; c < 3; c += 1) d[i + c] = Math.round(Math.pow(clamp(d[i + c] / Math.max(1, bg[i + c]) * 1.08), 2.2) * 255);
-    }
-  }
-  context.putImageData(pixels, 0, 0);
   return canvas;
 }
 // A name for a new photo: "Photo · 11 Dec, 14:30"
 const photoName = () => t("Photo") + " · " + new Date().toLocaleString(locale, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-// The sheet after taking a photo: look at it, turn it, clean it up, name it, choose a folder, save.
-// Resolves with { folder, again } once saved, or null.
-function reviewPhoto(file) {
+// The sheet after taking a photo: look at it, turn it, name it, and pick its folder. Resolves with { folder, again } once saved, or null.
+function reviewPhoto(file, folderNow) {
   return new Promise(resolve => {
     const url = URL.createObjectURL(file);
     const image = new Image();
-    let turns = 0, kind = "clear";
-    const data = libraryData();
+    let turns = 0, folder = folderNow || "";
     const backdrop = document.createElement("div");
     backdrop.className = "sheet-backdrop";
+    const folderChoices = () => {
+      const data = libraryData();
+      return [{ id: "", name: t("No folder") }].concat(data.folders).map(entry =>
+        `<button type="button" class="pick-folder${entry.id ? " fc-" + folderColor(entry) : ""}" role="radio" data-pick="${esc(entry.id)}" aria-checked="${entry.id === folder}">${icon(entry.id ? folderIcon(entry) : "tray")}<span>${esc(entry.name)}</span></button>`).join("")
+        + `<button type="button" class="pick-folder pick-new" id="pickNew">${icon("plus")}<span>${t("New folder")}</span></button>`;
+    };
     backdrop.innerHTML = `<div class="sheet photo-sheet" role="dialog" aria-label="${t("New photo")}">
       <form class="note-box photo-form">
-        <div class="photo-stage"><canvas id="photoPreview" aria-label="${t("Preview")}"></canvas><span class="photo-busy" hidden>${t("Working…")}</span></div>
-        <div class="photo-tools">
-          <div class="type-chips photo-kinds" role="radiogroup" aria-label="${t("Look")}">
-            ${[["original", t("Original")], ["clear", t("Board")], ["paper", t("Paper")]].map(([value, label]) =>
-              `<button type="button" class="type-chip" role="radio" data-kind="${value}" aria-checked="${value === kind}">${value === "original" ? "" : icon("wand")}${label}</button>`).join("")}
-          </div>
-          <button type="button" class="item-more photo-turn" aria-label="${t("Turn")}">${icon("rotate")}</button>
-        </div>
+        <div class="photo-stage"><img id="photoPreview" alt=""><button type="button" class="photo-turn" aria-label="${t("Turn")}">${icon("rotate")}</button></div>
         <input type="text" id="photoTitle" value="${esc(photoName())}" maxlength="60" autocomplete="off" aria-label="${t("Name")}">
-        ${data.folders.length ? `<select id="photoFolder" aria-label="${t("Folder")}"><option value="">${t("No folder")}</option>${data.folders.map(folder =>
-          `<option value="${esc(folder.id)}"${folder.id === libraryFolder ? " selected" : ""}>${esc(folder.name)}</option>`).join("")}</select>` : ""}
+        <p class="folder-form-label">${t("Save to")}</p>
+        <div class="folder-picks" role="radiogroup" aria-label="${t("Save to")}">${folderChoices()}</div>
         <p class="status photo-status" role="status"></p>
         <div class="note-actions">
           <button type="button" class="move-button photo-cancel">${t("Cancel")}</button>
@@ -840,42 +804,39 @@ function reviewPhoto(file) {
         </div>
       </form></div>`;
     const preview = backdrop.querySelector("#photoPreview");
-    const busy = backdrop.querySelector(".photo-busy");
     const status = backdrop.querySelector(".photo-status");
-    let drawing = 0;
-    const draw = () => {
-      const ticket = ++drawing;
-      busy.hidden = false;
-      setTimeout(() => { // let the "Working…" show before the heavy part
-        if (ticket !== drawing) return;
-        const small = drawPhoto(image, turns, kind, 900);
-        preview.width = small.width; preview.height = small.height;
-        preview.getContext("2d").drawImage(small, 0, 0);
-        busy.hidden = true;
-      }, 20);
+    const picks = backdrop.querySelector(".folder-picks");
+    const show = () => { preview.style.transform = `rotate(${turns * 90}deg)` + (turns % 2 ? " scale(0.72)" : ""); };
+    const wirePicks = () => {
+      picks.querySelectorAll("[data-pick]").forEach(button => button.addEventListener("click", () => {
+        folder = button.dataset.pick;
+        picks.querySelectorAll("[data-pick]").forEach(other => other.setAttribute("aria-checked", other === button));
+      }));
+      picks.querySelector("#pickNew").addEventListener("click", async () => {
+        const id = await newFolder();
+        if (!id) return;
+        folder = id;
+        picks.innerHTML = folderChoices();
+        wirePicks();
+      });
     };
+    wirePicks();
     const close = answer => { URL.revokeObjectURL(url); backdrop.classList.add("closing"); setTimeout(() => backdrop.remove(), 250); resolve(answer); };
     backdrop.addEventListener("click", event => { if (event.target === backdrop) close(null); });
     backdrop.querySelector(".photo-cancel").addEventListener("click", () => close(null));
-    backdrop.querySelectorAll("[data-kind]").forEach(button => button.addEventListener("click", () => {
-      kind = button.dataset.kind;
-      backdrop.querySelectorAll("[data-kind]").forEach(other => other.setAttribute("aria-checked", other === button));
-      draw();
-    }));
-    backdrop.querySelector(".photo-turn").addEventListener("click", () => { turns = (turns + 1) % 4; draw(); });
+    backdrop.querySelector(".photo-turn").addEventListener("click", () => { turns = (turns + 1) % 4; show(); });
     const save = async again => {
       const buttons = backdrop.querySelectorAll("button");
       buttons.forEach(button => { button.disabled = true; });
       status.textContent = t("Saving…");
       try {
-        const full = drawPhoto(image, turns, kind, PHOTO_MAX);
+        const full = drawPhoto(image, turns, PHOTO_MAX);
         const blob = await new Promise(done => full.toBlob(done, "image/jpeg", 0.86));
         const title = backdrop.querySelector("#photoTitle").value.trim() || photoName();
-        const folderField = backdrop.querySelector("#photoFolder");
-        const folder = folderField ? folderField.value : "";
         const id = newId();
         await putOwnFile(id, blob);
         const fresh = libraryData();
+        if (folder && !fresh.folders.some(entry => entry.id === folder)) folder = "";
         fresh.items.unshift({ id: id, kind: "own", photo: true, title: title, name: title.replace(/[\\/:*?"<>|]/g, "-") + ".jpg", size: blob.size, mime: "image/jpeg",
           address: "#mine-" + id, folder: folder, added: Date.now() });
         saveLibrary(fresh);
@@ -889,7 +850,7 @@ function reviewPhoto(file) {
     };
     backdrop.querySelector(".photo-again").addEventListener("click", () => save(true));
     backdrop.querySelector("form").addEventListener("submit", event => { event.preventDefault(); save(false); });
-    image.onload = draw;
+    image.onload = () => { preview.src = url; };
     image.onerror = () => { status.textContent = t("This picture can’t be opened."); status.classList.add("error"); };
     image.src = url;
     document.body.append(backdrop);
@@ -966,7 +927,25 @@ function showLibrary() {
     const sortLabel = document.getElementById("sortLabel");
     if (sortLabel) sortLabel.textContent = SORTS[librarySort];
     const filtered = words.length || libraryType !== "all";
-    list.innerHTML = items.length
+    // Inside a folder: a grid of cards, each with a big preview. Everywhere else: the list.
+    const card = item => {
+      const type = itemType(item);
+      const ending = ((item.name || item.url || "").split(".").pop() || "").toUpperCase();
+      const label = type === "lecture" ? t(item.lab ? "Lab" : "Lecture") : type === "pdf" ? "PDF" : ending.length <= 5 ? ending : "";
+      const face = isPicture(item)
+        ? `<span class="file-thumb is-picture">${icon("picture")}<img alt="" loading="lazy" decoding="async"${item.kind === "own" ? ` data-own="${esc(item.id)}"` : ` src="${esc(item.url)}"`} onerror="this.remove()"></span>`
+        : `<span class="file-thumb kind-${type}${item.kind === "own" ? " is-own" : ""}">${icon(libraryIcon(item))}${label ? `<b>${esc(label)}</b>` : ""}</span>`;
+      const meta = item.kind === "own" ? "<bdi>" + sizeText(item.size) + "</bdi>" : item.detail ? esc(item.detail) : item.sub ? "<bdi>" + esc(item.sub) + "</bdi>" : "";
+      return `<li class="file-card">
+        <a class="file-card-link" href="${esc(item.address)}">${face}
+          <span class="file-name" dir="auto">${esc(item.title)}</span>
+          <span class="file-meta">${meta}</span></a>
+        <button type="button" class="item-more file-card-more" data-item="${esc(item.id)}" aria-label="${t("More")}">${icon("more")}</button></li>`;
+    };
+    list.innerHTML = items.length && libraryFolder
+      ? `${filtered ? `<p class="result-count secondary small">${t("{n} results", { n: items.length })}</p>` : ""}
+        <ul class="file-grid">${items.map(card).join("")}</ul>`
+      : items.length
       ? `${filtered ? `<p class="result-count secondary small">${t("{n} results", { n: items.length })}</p>` : ""}
         <ul class="group library-list">${items.map(item => `<li class="library-row">
         <a class="row" href="${esc(item.address)}">
@@ -1034,7 +1013,7 @@ function showLibrary() {
       const shot = shotField.files[0];
       shotField.value = "";
       if (!shot) return;
-      const saved = await reviewPhoto(shot);
+      const saved = await reviewPhoto(shot, libraryFolder);
       if (!saved || shownName !== "library") return;
       libraryFolder = saved.folder;
       showLibrary();
