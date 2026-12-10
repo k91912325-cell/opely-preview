@@ -238,7 +238,7 @@ button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-togg
   -webkit-tap-highlight-color: transparent; transition: color 0.2s var(--ease), background 0.2s var(--ease), transform 0.15s var(--ease);
 }
 .tab .ic { width: 23px; height: 23px; }
-.tab-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.tab-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.7; margin-block: -3px; font-size: 12.5px; font-weight: 500; } /* tall enough that the dots under Arabic letters are not cut off */
 .tab:active { transform: scale(0.95); }
 .tab.is-here { color: var(--tint); }
 .tab .dock-dot { top: 7px; inset-inline-end: calc(50% - 17px); width: 8px; height: 8px; }
@@ -459,9 +459,9 @@ button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-togg
 /* a choice that deletes something: red */
 .sheet-option.is-danger { color: var(--red); }
 
-/* ---------- The font: IBM Plex Sans Arabic (fonts.css), the same on every phone, with the phone's own font while it loads ---------- */
+/* ---------- The font: Readex Pro (fonts.css), the same on every phone, with the phone's own font while it loads ---------- */
 :root {
-  --font: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Arabic", "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --font: "Readex Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Arabic", "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
   --font-display: var(--font);
 }
 
@@ -559,3 +559,104 @@ button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-togg
 .swatch { min-width: 34px; }
 .swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; justify-items: center; }
 .swatch { width: 100%; max-width: 34px; height: auto; min-width: 0; aspect-ratio: 1; }
+
+/* ---------- Library: search, sort and kinds ---------- */
+.library-tools { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.library-search {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 44px; padding-inline: 14px 6px; border-radius: var(--r-pill);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--glass-line); transition: box-shadow 0.2s ease;
+}
+.library-search:focus-within { box-shadow: inset 0 0 0 1.5px var(--tint), 0 0 0 4px color-mix(in srgb, var(--tint) 16%, transparent); }
+.library-search > .ic { width: 18px; height: 18px; flex: none; color: var(--secondary); }
+.library-search input {
+  flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; font: inherit; font-size: 15px;
+  color: var(--label); background: transparent; box-shadow: none; outline: none;
+}
+.library-search input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; min-height: 0; padding: 0; border: 0; border-radius: 50%;
+  color: var(--secondary); background: var(--field); cursor: pointer;
+}
+.search-clear[hidden] { display: none; }
+.search-clear .ic { width: 14px; height: 14px; }
+.sort-button {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; height: 44px; min-height: 0; padding: 0 14px; border: 0; border-radius: var(--r-pill);
+  font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: var(--label); background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--glass-line); cursor: pointer;
+}
+.sort-button .ic { width: 16px; height: 16px; color: var(--tint); }
+.type-chips { display: flex; gap: 8px; overflow-x: auto; margin: 10px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; }
+.type-chips::-webkit-scrollbar { display: none; }
+.type-chips:empty { display: none; }
+.type-chip {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 0; height: 34px; padding: 0 13px; border: 0; border-radius: var(--r-pill);
+  font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: var(--secondary); background: var(--field); cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s var(--spring);
+}
+.type-chip:active { transform: scale(0.94); }
+.type-chip small { font-size: 11.5px; opacity: 0.8; }
+.type-chip[aria-checked="true"] { color: var(--on-tint); background: var(--tint); }
+.result-count { margin: 12px 6px 0; }
+.result-count + .library-list { margin-top: 6px; }
+@media (max-width: 360px) { .sort-button span { display: none; } .sort-button { width: 44px; padding: 0; justify-content: center; } }
+[dir="rtl"] .library-title[dir="ltr"] { text-align: right; }
+
+/* ---------- My courses (My stage): the schedule and announcements, as buttons under the title ---------- */
+.stage-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.stage-link {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 600; color: var(--label); text-decoration: none; background: var(--surface); box-shadow: inset 0 0 0 1px var(--glass-line);
+  transition: transform 0.35s var(--spring);
+}
+.stage-link:active { transform: scale(0.95); }
+.stage-link .ic { width: 17px; height: 17px; color: var(--tint); }
+.stage-link-badge {
+  display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  font-size: 11.5px; font-weight: 700; color: var(--on-tint); background: var(--tint);
+}
+.stage-link-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 25%, transparent); }
+
+/* ---------- Library camera ---------- */
+/* the camera: a round button floating above the tab bar, on the end side */
+.camera-fab {
+  position: fixed; z-index: 19; inset-inline-end: max(16px, calc(50% - 13rem));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 20px; cursor: pointer;
+  color: #FFFFFF; background: linear-gradient(150deg, #2BD48A, #0E8A5C 60%, #0A5E44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 12px 26px -8px rgba(16, 160, 100, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: fab-in 0.5s var(--spring) both 0.15s;
+  transition: transform 0.4s var(--spring), box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.camera-fab .ic { width: 26px; height: 26px; }
+.camera-fab:hover { transform: translateY(-2px); }
+.camera-fab:active { transform: scale(0.9); }
+.camera-fab:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+@keyframes fab-in { from { opacity: 0; transform: scale(0.4) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .camera-fab { animation: none; } }
+/* room at the end of the list, so the button never covers the last item */
+#libraryList { padding-bottom: 76px; }
+.photo-sheet { max-height: 92vh; overflow-y: auto; }
+.photo-form { gap: 10px; }
+.photo-stage {
+  position: relative; display: grid; place-items: center; min-height: 180px; max-height: 46vh; overflow: hidden; border-radius: 16px;
+  background: repeating-conic-gradient(var(--field) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+}
+.photo-stage canvas { display: block; max-width: 100%; max-height: 46vh; width: auto; height: auto; border-radius: 12px; }
+.photo-busy {
+  position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 10px; border-radius: var(--r-pill);
+  font-size: 12.5px; color: #FFFFFF; background: rgba(0, 0, 0, 0.55);
+}
+.photo-busy[hidden] { display: none; }
+.photo-tools { display: flex; align-items: center; gap: 8px; }
+.photo-kinds { flex: 1; margin: 0; padding: 2px 0; }
+.photo-kinds .type-chip .ic { width: 15px; height: 15px; }
+.photo-turn { margin: 0; background: var(--field); }
+.photo-form select {
+  width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; font: inherit; font-size: 15px;
+  color: var(--label); background: var(--field);
+}
+.photo-form .note-actions { flex-wrap: wrap; }
+.photo-again { gap: 6px; }
+.photo-again .ic { width: 16px; height: 16px; }
+.photo-status:empty { display: none; }

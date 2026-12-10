@@ -33,12 +33,12 @@ html[data-theme="dark"] { background: #061411; }
 <meta name="apple-mobile-web-app-title" content="Opely">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css?v=51">
-<link rel="preload" href="fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/plex-arabic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=1"><!-- IBM Plex Sans Arabic, served from this site -->
-<link rel="stylesheet" href="emerald.css?v=11"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
-<script src="lang.js?v=55"></script>
-<script src="icons.js?v=52"></script>
+<link rel="preload" href="fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=2"><!-- Readex Pro, served from this site -->
+<link rel="stylesheet" href="emerald.css?v=19"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
+<script src="lang.js?v=58"></script>
+<script src="icons.js?v=53"></script>
 <script src="viewer.js?v=51"></script>
 <!-- local test: toy content, only on your own computer (localhost). It does nothing on the real site. -->
 <script>if (/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname)) document.write('<script src="test-owner.js?v=6"><\/script>');</script>
@@ -555,7 +555,19 @@ function showLessons() {
 const LIBRARY_KEY = "opely-library";
 const OWN_LIMIT = 50 * 1024 * 1024; // the largest file a student can add (50 MB)
 let libraryFolder = "";             // the folder shown on the library page ("" = everything)
-let thumbUrls = [];                 // previews of the student's own pictures, let go when the page is drawn again
+let thumbUrls = [];
+let librarySearch = "";             // what the student is looking for in the library
+let libraryType = "all";            // all, lecture, pdf, image or own
+let librarySort = localStorage.getItem("opely-library-sort") || "new"; // new, old, name or size
+// The kind of an item, for the filter: a lecture, a PDF, a picture, or something else
+function itemType(item) {
+  if (item.kind === "lecture") return "lecture";
+  const type = fileType(item.name || item.url || "");
+  return type && (type.kind === "pdf" || type.kind === "image") ? type.kind : "other";
+}
+// Text made comparable: lower case, no Arabic vowel marks, and the common spellings of a letter treated as one
+const foldText = text => String(text || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, "")
+  .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي");                 // previews of the student's own pictures, let go when the page is drawn again
 function libraryData() {
   try {
     const data = JSON.parse(localStorage.getItem(LIBRARY_KEY));
@@ -748,6 +760,142 @@ async function removeItem(id) {
   saveLibrary(data);
 }
 
+// ----- The camera: a photo of a whiteboard or a notebook page, cleaned up and kept in the library -----
+const PHOTO_MAX = 2400; // the longest side of a saved photo, in pixels: sharp enough to read, small enough to keep many
+// The photo, turned and filtered, drawn on a canvas. kind: "original", "clear" (brighter, crisper) or "paper" (black on white)
+function drawPhoto(image, turns, kind, longest) {
+  const scale = Math.min(1, longest / Math.max(image.naturalWidth, image.naturalHeight));
+  const w = Math.round(image.naturalWidth * scale), h = Math.round(image.naturalHeight * scale);
+  const sideways = turns % 2 === 1;
+  const canvas = document.createElement("canvas");
+  canvas.width = sideways ? h : w; canvas.height = sideways ? w : h;
+  const context = canvas.getContext("2d", { willReadFrequently: kind !== "original" });
+  context.translate(canvas.width / 2, canvas.height / 2);
+  context.rotate(turns * Math.PI / 2);
+  context.drawImage(image, -w / 2, -h / 2, w, h);
+  if (kind === "original") return canvas;
+  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+  const d = pixels.data;
+  // The light falling on the board or the page, part by part: the photo shrunk until the writing melts away, then grown back.
+  // Dividing by it takes out shadows and uneven light, so the background comes out evenly white.
+  let small = canvas;
+  while (small.width > 48 || small.height > 48) {
+    const next = document.createElement("canvas");
+    next.width = Math.max(1, Math.round(small.width / 2)); next.height = Math.max(1, Math.round(small.height / 2));
+    next.getContext("2d").drawImage(small, 0, 0, next.width, next.height);
+    small = next;
+  }
+  const light = document.createElement("canvas");
+  light.width = canvas.width; light.height = canvas.height;
+  const lightContext = light.getContext("2d", { willReadFrequently: true });
+  lightContext.imageSmoothingQuality = "high";
+  lightContext.drawImage(small, 0, 0, light.width, light.height);
+  const bg = lightContext.getImageData(0, 0, light.width, light.height).data;
+  const clamp = v => v <= 0 ? 0 : v >= 1 ? 1 : v;
+  for (let i = 0; i < d.length; i += 4) {
+    if (kind === "paper") {
+      // black writing on white paper
+      const seen = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+      const under = Math.max(1, bg[i] * 0.3 + bg[i + 1] * 0.59 + bg[i + 2] * 0.11);
+      const v = Math.round(Math.pow(clamp((seen / under - 0.5) / 0.4), 1.4) * 255);
+      d[i] = d[i + 1] = d[i + 2] = v;
+    } else {
+      // the writing keeps its colour, the board turns white
+      for (let c = 0; c < 3; c += 1) d[i + c] = Math.round(Math.pow(clamp(d[i + c] / Math.max(1, bg[i + c]) * 1.08), 2.2) * 255);
+    }
+  }
+  context.putImageData(pixels, 0, 0);
+  return canvas;
+}
+// A name for a new photo: "Photo · 11 Dec, 14:30"
+const photoName = () => t("Photo") + " · " + new Date().toLocaleString(locale, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+// The sheet after taking a photo: look at it, turn it, clean it up, name it, choose a folder, save.
+// Resolves with { folder, again } once saved, or null.
+function reviewPhoto(file) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    let turns = 0, kind = "clear";
+    const data = libraryData();
+    const backdrop = document.createElement("div");
+    backdrop.className = "sheet-backdrop";
+    backdrop.innerHTML = `<div class="sheet photo-sheet" role="dialog" aria-label="${t("New photo")}">
+      <form class="note-box photo-form">
+        <div class="photo-stage"><canvas id="photoPreview" aria-label="${t("Preview")}"></canvas><span class="photo-busy" hidden>${t("Working…")}</span></div>
+        <div class="photo-tools">
+          <div class="type-chips photo-kinds" role="radiogroup" aria-label="${t("Look")}">
+            ${[["original", t("Original")], ["clear", t("Board")], ["paper", t("Paper")]].map(([value, label]) =>
+              `<button type="button" class="type-chip" role="radio" data-kind="${value}" aria-checked="${value === kind}">${value === "original" ? "" : icon("wand")}${label}</button>`).join("")}
+          </div>
+          <button type="button" class="item-more photo-turn" aria-label="${t("Turn")}">${icon("rotate")}</button>
+        </div>
+        <input type="text" id="photoTitle" value="${esc(photoName())}" maxlength="60" autocomplete="off" aria-label="${t("Name")}">
+        ${data.folders.length ? `<select id="photoFolder" aria-label="${t("Folder")}"><option value="">${t("No folder")}</option>${data.folders.map(folder =>
+          `<option value="${esc(folder.id)}"${folder.id === libraryFolder ? " selected" : ""}>${esc(folder.name)}</option>`).join("")}</select>` : ""}
+        <p class="status photo-status" role="status"></p>
+        <div class="note-actions">
+          <button type="button" class="move-button photo-cancel">${t("Cancel")}</button>
+          <button type="button" class="move-button photo-again">${icon("camera")}${t("Save and take another")}</button>
+          <button type="submit" class="button">${t("Save")}</button>
+        </div>
+      </form></div>`;
+    const preview = backdrop.querySelector("#photoPreview");
+    const busy = backdrop.querySelector(".photo-busy");
+    const status = backdrop.querySelector(".photo-status");
+    let drawing = 0;
+    const draw = () => {
+      const ticket = ++drawing;
+      busy.hidden = false;
+      setTimeout(() => { // let the "Working…" show before the heavy part
+        if (ticket !== drawing) return;
+        const small = drawPhoto(image, turns, kind, 900);
+        preview.width = small.width; preview.height = small.height;
+        preview.getContext("2d").drawImage(small, 0, 0);
+        busy.hidden = true;
+      }, 20);
+    };
+    const close = answer => { URL.revokeObjectURL(url); backdrop.classList.add("closing"); setTimeout(() => backdrop.remove(), 250); resolve(answer); };
+    backdrop.addEventListener("click", event => { if (event.target === backdrop) close(null); });
+    backdrop.querySelector(".photo-cancel").addEventListener("click", () => close(null));
+    backdrop.querySelectorAll("[data-kind]").forEach(button => button.addEventListener("click", () => {
+      kind = button.dataset.kind;
+      backdrop.querySelectorAll("[data-kind]").forEach(other => other.setAttribute("aria-checked", other === button));
+      draw();
+    }));
+    backdrop.querySelector(".photo-turn").addEventListener("click", () => { turns = (turns + 1) % 4; draw(); });
+    const save = async again => {
+      const buttons = backdrop.querySelectorAll("button");
+      buttons.forEach(button => { button.disabled = true; });
+      status.textContent = t("Saving…");
+      try {
+        const full = drawPhoto(image, turns, kind, PHOTO_MAX);
+        const blob = await new Promise(done => full.toBlob(done, "image/jpeg", 0.86));
+        const title = backdrop.querySelector("#photoTitle").value.trim() || photoName();
+        const folderField = backdrop.querySelector("#photoFolder");
+        const folder = folderField ? folderField.value : "";
+        const id = newId();
+        await putOwnFile(id, blob);
+        const fresh = libraryData();
+        fresh.items.unshift({ id: id, kind: "own", photo: true, title: title, name: title.replace(/[\\/:*?"<>|]/g, "-") + ".jpg", size: blob.size, mime: "image/jpeg",
+          address: "#mine-" + id, folder: folder, added: Date.now() });
+        saveLibrary(fresh);
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+        close({ folder: folder, again: again });
+      } catch (error) {
+        status.textContent = t("Could not save the photo: the browser may be out of space");
+        status.classList.add("error");
+        buttons.forEach(button => { button.disabled = false; });
+      }
+    };
+    backdrop.querySelector(".photo-again").addEventListener("click", () => save(true));
+    backdrop.querySelector("form").addEventListener("submit", event => { event.preventDefault(); save(false); });
+    image.onload = draw;
+    image.onerror = () => { status.textContent = t("This picture can’t be opened."); status.classList.add("error"); };
+    image.src = url;
+    document.body.append(backdrop);
+  });
+}
+
 // ----- The library page -----
 function showLibrary() {
   document.title = t("My library") + " | Opely";
@@ -784,24 +932,86 @@ function showLibrary() {
         accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.md,.py,.java,.c,.cpp,.js,.html,.css,.json,.ipynb,.csv,application/pdf,image/*,text/*"></label>
     </section>
     ${folders}
-    ${shown.length ? `<ul class="group library-list">${shown.map(item => `<li class="library-row">
-        <a class="row" href="${esc(item.address)}">
-          ${thumb(item)}
-          <span class="grow"><span class="library-title">${esc(item.title)}</span>
-            <span class="secondary small">${[item.kind === "own" ? t("Your file") : item.sub ? "<bdi>" + esc(item.sub) + "</bdi>" + (item.detail ? SEP + esc(item.detail) : "") : "",
-              item.kind === "own" ? "<bdi>" + sizeText(item.size) + "</bdi>" : "", !libraryFolder && item.folder ? esc(folderName(item.folder)) : ""].filter(Boolean).join(SEP)}</span></span></a>
-        <button type="button" class="item-more" data-item="${esc(item.id)}" aria-label="${t("More")}">${icon("more")}</button></li>`).join("")}</ul>`
-      : `<div class="text-block library-empty">${icon("bookmark")}<p>${t(libraryFolder ? "This folder is empty." : "Your library is empty.")}</p>
-         <p class="secondary small">${t("Save lectures and files with the bookmark button, or add your own files.")}</p></div>`}
+    ${data.items.length ? `<div class="library-tools">
+        <label class="library-search">${icon("search")}<input type="search" id="librarySearch" value="${esc(librarySearch)}" placeholder="${t("Search your library")}" autocomplete="off" enterkeyhint="search" aria-label="${t("Search your library")}">
+          <button type="button" class="search-clear" id="searchClear" aria-label="${t("Clear")}"${librarySearch ? "" : " hidden"}>${icon("cancel")}</button></label>
+        <button type="button" class="sort-button" id="librarySort" aria-label="${t("Sort")}">${icon("numbers")}<span id="sortLabel"></span></button>
+      </div>
+      <div class="type-chips" role="radiogroup" aria-label="${t("Show")}" id="typeChips"></div>` : ""}
+    <div id="libraryList"></div>
     <p class="status" id="libraryStatus" role="status"></p>`;
   const status = document.getElementById("libraryStatus");
+  const list = document.getElementById("libraryList");
+  const SORTS = { new: t("Newest first"), old: t("Oldest first"), name: t("Name"), size: t("Size") };
+  const TYPES = { all: t("All"), lecture: t("Lectures"), pdf: "PDF", image: t("Pictures"), own: t("My files") };
+  const ofType = (item, type) => type === "all" || (type === "own" ? item.kind === "own" : itemType(item) === type);
+  if (!data.items.some(item => ofType(item, libraryType))) libraryType = "all";
+  // The list: what is in this folder, of the chosen kind, matching the search, in the chosen order
+  function drawList() {
+    const words = foldText(librarySearch).split(/\s+/).filter(Boolean);
+    const matches = item => words.every(word => foldText([item.title, item.name, item.sub, item.detail, folderName(item.folder)].join(" ")).includes(word));
+    const inPlace = shown.filter(item => matches(item));
+    const items = inPlace.filter(item => ofType(item, libraryType));
+    const byName = (a, b) => a.title.localeCompare(b.title, locale, { numeric: true, sensitivity: "base" });
+    items.sort(librarySort === "old" ? (a, b) => (a.added || 0) - (b.added || 0)
+      : librarySort === "name" ? byName
+      : librarySort === "size" ? (a, b) => (b.size || 0) - (a.size || 0) || byName(a, b)
+      : (a, b) => (b.added || 0) - (a.added || 0));
+    const chips = document.getElementById("typeChips");
+    if (chips) chips.innerHTML = Object.keys(TYPES).map(type => {
+      const count = inPlace.filter(item => ofType(item, type)).length;
+      if (type !== "all" && type !== libraryType && !count) return "";
+      return `<button type="button" class="type-chip" role="radio" data-type="${type}" aria-checked="${type === libraryType}">${TYPES[type]}<small>${count}</small></button>`;
+    }).join("");
+    const sortLabel = document.getElementById("sortLabel");
+    if (sortLabel) sortLabel.textContent = SORTS[librarySort];
+    const filtered = words.length || libraryType !== "all";
+    list.innerHTML = items.length
+      ? `${filtered ? `<p class="result-count secondary small">${t("{n} results", { n: items.length })}</p>` : ""}
+        <ul class="group library-list">${items.map(item => `<li class="library-row">
+        <a class="row" href="${esc(item.address)}">
+          ${thumb(item)}
+          <span class="grow"><span class="library-title" dir="auto">${esc(item.title)}</span>
+            <span class="secondary small">${[item.kind === "own" ? t(item.photo ? "Photo" : "Your file") : item.sub ? "<bdi>" + esc(item.sub) + "</bdi>" + (item.detail ? SEP + esc(item.detail) : "") : "",
+              item.kind === "own" ? "<bdi>" + sizeText(item.size) + "</bdi>" : "", !libraryFolder && item.folder ? esc(folderName(item.folder)) : ""].filter(Boolean).join(SEP)}</span></span></a>
+        <button type="button" class="item-more" data-item="${esc(item.id)}" aria-label="${t("More")}">${icon("more")}</button></li>`).join("")}</ul>`
+      : filtered
+        ? `<div class="text-block library-empty">${icon("search")}<p>${words.length ? t("Nothing matches “{q}”.", { q: esc(librarySearch.trim()) }) : t("Nothing of this kind here.")}</p>
+           <button type="button" class="move-button" id="clearFilters">${t("Show everything")}</button></div>`
+        : `<div class="text-block library-empty">${icon("bookmark")}<p>${t(libraryFolder ? "This folder is empty." : "Your library is empty.")}</p>
+           <p class="secondary small">${t("Save lectures and files with the bookmark button, or add your own files.")}</p></div>`;
+    if (chips) chips.querySelectorAll(".type-chip").forEach(chip => chip.addEventListener("click", () => { libraryType = chip.dataset.type; drawList(); }));
+    const clear = document.getElementById("clearFilters");
+    if (clear) clear.addEventListener("click", () => {
+      librarySearch = ""; libraryType = "all";
+      const field = document.getElementById("librarySearch");
+      if (field) { field.value = ""; document.getElementById("searchClear").hidden = true; }
+      drawList();
+    });
+    wireItems();
+  }
+  const search = document.getElementById("librarySearch");
+  if (search) {
+    const clearButton = document.getElementById("searchClear");
+    search.addEventListener("input", () => { librarySearch = search.value; clearButton.hidden = !search.value; drawList(); });
+    search.addEventListener("keydown", event => { if (event.key === "Enter") search.blur(); });
+    clearButton.addEventListener("click", () => { search.value = ""; librarySearch = ""; clearButton.hidden = true; drawList(); search.focus(); });
+    document.getElementById("librarySort").addEventListener("click", async () => {
+      const choice = await chooseFrom(t("Sort by"), Object.keys(SORTS).map(key => ({ label: (key === librarySort ? "✓ " : "") + SORTS[key], value: key })));
+      if (!choice) return;
+      librarySort = choice;
+      localStorage.setItem("opely-library-sort", choice);
+      drawList();
+    });
+  }
   app.querySelectorAll("[data-folder]").forEach(card => card.addEventListener("click", () => { libraryFolder = card.dataset.folder; showLibrary(); window.scrollTo(0, 0); }));
   const addFolder = document.getElementById("addFolder");
   if (addFolder) addFolder.addEventListener("click", async () => { const id = await newFolder(); if (id) { libraryFolder = id; showLibrary(); } });
+  function wireItems() {
   // the student's own pictures: small previews, read from this browser
   thumbUrls.forEach(url => URL.revokeObjectURL(url));
   thumbUrls = [];
-  app.querySelectorAll("img[data-own]").forEach(async image => {
+  list.querySelectorAll("img[data-own]").forEach(async image => {
     try {
       const blob = await getOwnFile(image.dataset.own);
       if (!blob || !image.isConnected) return;
@@ -810,6 +1020,29 @@ function showLibrary() {
       image.src = url;
     } catch (error) { image.remove(); }
   });
+  list.querySelectorAll(".item-more").forEach(button => button.addEventListener("click", () => itemMenu(button)));
+  }
+  drawList();
+  // The camera: a round button floating above the tab bar (kept on the page body, so the page's animations don't move it)
+  if (!document.getElementById("cameraFab")) {
+    document.body.insertAdjacentHTML("beforeend", `<label class="camera-fab" id="cameraFab" role="button" tabindex="0" aria-label="${t("Take a photo")}" title="${t("Take a photo")}">${icon("camera")}
+      <input type="file" id="cameraShot" accept="image/*" capture="environment" hidden></label>`);
+    const fab = document.getElementById("cameraFab");
+    const shotField = document.getElementById("cameraShot");
+    fab.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); shotField.click(); } });
+    shotField.addEventListener("change", async () => {
+      const shot = shotField.files[0];
+      shotField.value = "";
+      if (!shot) return;
+      const saved = await reviewPhoto(shot);
+      if (!saved || shownName !== "library") return;
+      libraryFolder = saved.folder;
+      showLibrary();
+      const shownStatus = document.getElementById("libraryStatus");
+      if (shownStatus) shownStatus.textContent = t("Photo saved to your library");
+      if (saved.again) shotField.click();
+    });
+  }
   document.getElementById("ownFiles").addEventListener("change", async event => {
     const files = [...event.target.files];
     if (!files.length) return;
@@ -841,7 +1074,7 @@ function showLibrary() {
     }
     showLibrary();
   });
-  app.querySelectorAll(".item-more").forEach(button => button.addEventListener("click", async () => {
+  async function itemMenu(button) {
     const item = libraryData().items.find(entry => entry.id === button.dataset.item);
     if (!item) return;
     const choice = await chooseFrom(item.title, [
@@ -868,7 +1101,7 @@ function showLibrary() {
       await removeItem(item.id);
     } else return;
     showLibrary();
-  }));
+  }
   tabDock("library");
 }
 // One of the student's own files, in the same viewer as the site's files
@@ -2312,6 +2545,13 @@ function showStage(dept, stage, semester) {
   // The same bar as the home page (Continue, My stage), and the stage's announcements, with how many are new
   const news = newsItem(dept, announcementsFor(dept, stage.id), stage.id);
   const schedule = scheduleItem(dept, stage);
+  // My stage is the "My courses" tab: the tab bar stays, and the schedule and announcements move into the page
+  if (isMine) {
+    const links = [schedule, news].filter(Boolean);
+    if (links.length) app.querySelector("h1").insertAdjacentHTML("afterend", `<div class="stage-links">${links.map(item =>
+      `<a class="stage-link" href="${esc(item.href)}">${icon(item.icon)}<span>${esc(item.label)}</span>${item.badge ? `<b class="stage-link-badge">${item.badge}</b>` : item.dot ? `<i class="stage-link-dot"></i>` : ""}</a>`).join("")}</div>`);
+    return tabDock("courses");
+  }
   if (mine) return nextStepDock(isMine, news, schedule);
   setDock([go, { id: "myStageButton", main: !go, icon: "plus", name: t("Make this my stage") }, schedule, news]);
   document.getElementById("myStageButton").addEventListener("click", () => {
@@ -3883,6 +4123,7 @@ function nameShared(id) {
 function clearShared() { app.querySelectorAll("[style*='view-transition-name']").forEach(element => { element.style.viewTransitionName = ""; }); }
 
 function drawRoute(name) {
+  if (name !== "library") { const fab = document.getElementById("cameraFab"); if (fab) fab.remove(); } // the camera floats on the library only
 
   // Tidy up after a PDF that was being viewed
   viewNumber += 1;
