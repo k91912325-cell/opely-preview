@@ -676,6 +676,7 @@ const TRANSLATIONS = {
     "Lessons": "الدروس",
     "My courses": "موادي",
     "My library": "مكتبتي",
+    "Back to the green look": "الرجوع للثيم الأخضر",
     "Good morning": "صباح الخير",
     "Good afternoon": "مساء الخير",
     "Good evening": "مساء الخير",

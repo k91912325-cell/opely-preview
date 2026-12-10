@@ -760,3 +760,37 @@ button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-togg
 .lib-folder-icon .ic { width: 18px; height: 18px; }
 .lib-folder-name { position: relative; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
 .lib-folder small { position: relative; font-size: 12px; opacity: 0.85; }
+
+/* ---------- The hidden AIgirl look: plum and pink, always dark (type "AIgirl" in the search) ---------- */
+:root[data-palette="aigirl"], :root[data-palette="aigirl"][data-theme="light"], :root[data-palette="aigirl"][data-theme="dark"] {
+  color-scheme: dark;
+  --emerald: #C77DCE; --teal: #F09BC5; --mint: #F5CDE3;
+  --bg: #160F20;
+  --label: #FFF8FC;
+  --secondary: rgba(255, 248, 252, 0.66);
+  --tertiary: rgba(255, 248, 252, 0.40);
+  --separator: rgba(245, 205, 227, 0.09);
+  --tint: #C77DCE; --on-tint: #1B0F24; --green: #C77DCE;
+  --surface: #30203D; --glass-top: #30203D; --glass-bottom: #30203D;
+  --surface-float: rgba(48, 32, 61, 0.84);
+  --rim: rgba(245, 205, 227, 0.08);
+  --highlight: rgba(255, 255, 255, 0.05);
+  --shadow: 0 14px 32px -16px rgba(5, 0, 10, 0.8);
+  --field: #3B2A4A; --thumb: #5A4468;
+  --wash-base: #30203D;
+  --glow: rgba(199, 125, 206, 0.2);
+  --glass-line: rgba(245, 205, 227, 0.11);
+}
+html[data-palette="aigirl"] { background-color: #160F20; }
+:root[data-palette="aigirl"] .specks { opacity: 0.45; }
+/* the department cards and the green-filled pieces, in plum and pink */
+:root[data-palette="aigirl"] #app .widget.dept-card.shade-1 { --from: #C77DCE; --via: #8E4C9E; --to: #4A2659; }
+:root[data-palette="aigirl"] #app .widget.dept-card.shade-2 { --from: #F09BC5; --via: #B85A8E; --to: #5E2A4C; }
+:root[data-palette="aigirl"] #app .widget.dept-card.shade-3 { --from: #D98BD0; --via: #9A4F92; --to: #3F1F4A; }
+:root[data-palette="aigirl"] .library-hero-icon,
+:root[data-palette="aigirl"] .today-icon.play,
+:root[data-palette="aigirl"] .camera-fab { background: linear-gradient(150deg, #F09BC5, #C77DCE 55%, #8E4C9E); color: #1B0F24; }
+:root[data-palette="aigirl"] .camera-fab { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 26px -8px rgba(199, 125, 206, 0.6); }
+:root[data-palette="aigirl"] .today-card { background: radial-gradient(120% 90% at 100% 0%, rgba(240, 155, 197, 0.18), transparent 60%), var(--surface); }
+:root[data-palette="aigirl"] ::selection { background: rgba(240, 155, 197, 0.4); }
+#greenTheme { width: 100%; border: 0; font: inherit; text-align: start; color: var(--tint); background: none; cursor: pointer; }

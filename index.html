@@ -13,6 +13,11 @@
       document.documentElement.dataset.theme = choice;
       document.querySelector('meta[name="color-scheme"]').content = choice;
     }
+    // The hidden AIgirl look (typed in the search): plum and pink, always dark
+    if (localStorage.getItem("opely-palette") === "aigirl") {
+      document.documentElement.dataset.palette = "aigirl";
+      document.querySelector('meta[name="color-scheme"]').content = "dark";
+    }
   } catch (error) { /* storage blocked: follow the device */ }
 })();
 </script>
@@ -36,8 +41,8 @@ html[data-theme="dark"] { background: #061411; }
 <link rel="preload" href="fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=2"><!-- Readex Pro, served from this site -->
-<link rel="stylesheet" href="emerald.css?v=22"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
-<script src="lang.js?v=61"></script>
+<link rel="stylesheet" href="emerald.css?v=24"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
+<script src="lang.js?v=63"></script>
 <script src="icons.js?v=55"></script>
 <script src="viewer.js?v=51"></script>
 <!-- local test: toy content, only on your own computer (localhost). It does nothing on the real site. -->
@@ -1555,12 +1560,38 @@ async function showSearch() {
     <div id="searchResults">${searchResults(lastQuery)}</div>`;
   const input = document.getElementById("searchInput");
   const results = document.getElementById("searchResults");
-  input.addEventListener("input", () => { lastQuery = input.value; results.innerHTML = searchResults(lastQuery); });
+  input.addEventListener("input", () => {
+    // A secret word: "AIgirl" turns the plum and pink look on, and typing it again turns it off
+    // A secret word: "AIgirl" quietly turns on the plum and pink look (Settings → Appearance turns it off)
+    if (input.value.trim().toLowerCase() === "aigirl") {
+      if (document.documentElement.dataset.palette !== "aigirl") togglePalette();
+      input.value = ""; lastQuery = ""; results.innerHTML = searchResults("");
+      return;
+    }
+    lastQuery = input.value; results.innerHTML = searchResults(lastQuery);
+  });
   if (!lastQuery) setTimeout(() => input.focus(), 350);
   // Get every department, so the search covers all of them; the results update when they arrive
   const view = viewNumber;
   await Promise.allSettled(departments.map(dept => refreshFile(dept.data, content[dept.id] ? content[dept.id].text : null, text => useDepartment(dept.id, text))));
   if (view === viewNumber && document.getElementById("searchResults")) results.innerHTML = searchResults(lastQuery);
+}
+
+document.addEventListener("click", event => {
+  if (!event.target.closest("#greenTheme")) return;
+  if (document.documentElement.dataset.palette === "aigirl") togglePalette();
+  route(true);
+});
+// The AIgirl look: on or off, remembered on this device. Returns whether it is on now.
+function togglePalette() {
+  const on = document.documentElement.dataset.palette !== "aigirl";
+  if (on) document.documentElement.dataset.palette = "aigirl"; else delete document.documentElement.dataset.palette;
+  try { if (on) localStorage.setItem("opely-palette", "aigirl"); else localStorage.removeItem("opely-palette"); } catch (error) { /* not remembered */ }
+  const saved = localStorage.getItem("opely-theme");
+  document.querySelector('meta[name="color-scheme"]').content = on ? "dark" : saved === "light" || saved === "dark" ? saved : "light dark";
+  document.querySelectorAll('meta[name="theme-color"]').forEach(meta => { meta.dataset.was = meta.dataset.was || meta.content; meta.content = on ? "#160F20" : meta.dataset.was; });
+  if (navigator.vibrate) navigator.vibrate(on ? [10, 40, 10] : 8);
+  return on;
 }
 
 // ----- Save a whole course for offline: every file of its lectures, labs and sources -----
@@ -3860,6 +3891,7 @@ async function showSettings(page) {
       ${choiceRow("Theme", "appearance", "indigo", choiceSwitch(APPEARANCE_KEY, [["auto", t("Automatic")], ["light", t("Light")], ["dark", t("Dark")]]))}
       ${choiceRow("Language", "globe", "blue", choiceSwitch(LANGUAGE_KEY, [["auto", t("Automatic")], ["en", "English"], ["ar", "العربية"]]))}
       ${toggleRow("boldText", "Bold text", document.documentElement.classList.contains("bold-text"), "bold", "gray")}
+      ${document.documentElement.dataset.palette === "aigirl" ? `<li><button type="button" class="row" id="greenTheme">${tile("sparkles", "green")}<span class="grow">${t("Back to the green look")}</span></button></li>` : ""}
     </ul>
     <p class="hint-below">${t("Automatic follows your device.")}</p>` },
 
