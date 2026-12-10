@@ -1,0 +1,479 @@
+/* =====================================================================
+   OPELY — the emerald and teal look of the student page
+
+   Loaded by index.html only, after style.css, so the admin page keeps
+   its own look. It changes the colours of style.css (the values in
+   ":root") and draws the home page: the welcome, the search bar, the
+   department cards on emerald glass, the Statistics card and the tab
+   bar at the bottom.
+
+   Dark mode: a deep black-green page with forest-green cards.
+   Light mode: the same greens on a soft mint-white page.
+   ===================================================================== */
+
+/* ---------- Colours ---------- */
+:root {
+  --emerald: #20C878;
+  --teal: #16B8A5;
+  --mint: #83F5C0;
+
+  --bg: #F1F7F4;
+  --label: #0B1F18;
+  --secondary: rgba(14, 44, 34, 0.68);
+  --tertiary: rgba(14, 44, 34, 0.40);
+  --separator: rgba(10, 60, 42, 0.10);
+  --tint: #0A8550;            /* links, icons and buttons: dark enough for white words on it */
+  --on-tint: #FFFFFF;         /* words on a button filled with the tint */
+  --green: #0A8550;
+  --surface: #FFFFFF;
+  --surface-float: rgba(255, 255, 255, 0.82);
+  --rim: rgba(10, 80, 55, 0.07);
+  --highlight: rgba(255, 255, 255, 1);
+  --shadow: 0 2px 6px -2px rgba(6, 60, 40, 0.08), 0 14px 36px -10px rgba(6, 60, 40, 0.14);
+  --field: rgba(16, 110, 80, 0.09);
+  --wash-base: #FFFFFF;
+  --glow: rgba(32, 200, 120, 0.16);       /* the soft light at the top of the page */
+  --glass-line: rgba(10, 80, 55, 0.08);   /* the thin outline of glass cards */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #061411;
+    --label: #F4F7F5;
+    --secondary: #9BAFA5;
+    --tertiary: rgba(155, 175, 165, 0.55);
+    --separator: rgba(131, 245, 192, 0.08);
+    --tint: #20C878;
+    --on-tint: #04170F;
+    --green: #20C878;
+    --surface: #10231D; --glass-top: #10231D; --glass-bottom: #10231D;
+    --surface-float: rgba(14, 33, 27, 0.80);
+    --rim: rgba(131, 245, 192, 0.07);
+    --highlight: rgba(255, 255, 255, 0.04);
+    --shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.75);
+    --field: #17302A;
+    --thumb: #3C5A50;
+    --wash-base: #10231D;
+    --glow: rgba(32, 200, 120, 0.13);
+    --glass-line: rgba(131, 245, 192, 0.09);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #061411;
+  --label: #F4F7F5;
+  --secondary: #9BAFA5;
+  --tertiary: rgba(155, 175, 165, 0.55);
+  --separator: rgba(131, 245, 192, 0.08);
+  --tint: #20C878;
+  --on-tint: #04170F;
+  --green: #20C878;
+  --surface: #10231D; --glass-top: #10231D; --glass-bottom: #10231D;
+  --surface-float: rgba(14, 33, 27, 0.80);
+  --rim: rgba(131, 245, 192, 0.07);
+  --highlight: rgba(255, 255, 255, 0.04);
+  --shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.75);
+  --field: #17302A;
+  --thumb: #3C5A50;
+  --wash-base: #10231D;
+  --glow: rgba(32, 200, 120, 0.13);
+  --glass-line: rgba(131, 245, 192, 0.09);
+}
+
+/* The colours of departments, stages and courses: the same names, a little calmer, so they sit with the greens.
+   (Each one still looks different from the others.) */
+:root {
+  --sys-blue: #1F8FC4; --sys-indigo: #4F6FC9; --sys-purple: #8A63C9; --sys-pink: #CC4F74; --sys-red: #D9483F;
+  --sys-orange: #D98A2B; --sys-yellow: #C9A227; --sys-green: #18A866; --sys-mint: #1FB89A; --sys-teal: #149E92;
+  --sys-cyan: #2AA6C4; --sys-brown: #9A7E5C; --sys-gray: #7F8E88;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sys-blue: #3AA6D9; --sys-indigo: #6A86DB; --sys-purple: #9E7BDB; --sys-pink: #DE6A8C; --sys-red: #E8665C;
+    --sys-orange: #E8A043; --sys-yellow: #DCBA45; --sys-green: #20C878; --sys-mint: #4FD8B4; --sys-teal: #16B8A5;
+    --sys-cyan: #45BEDB; --sys-brown: #B09372; --sys-gray: #93A39C;
+  }
+}
+:root[data-theme="dark"] {
+  --sys-blue: #3AA6D9; --sys-indigo: #6A86DB; --sys-purple: #9E7BDB; --sys-pink: #DE6A8C; --sys-red: #E8665C;
+  --sys-orange: #E8A043; --sys-yellow: #DCBA45; --sys-green: #20C878; --sys-mint: #4FD8B4; --sys-teal: #16B8A5;
+  --sys-cyan: #45BEDB; --sys-brown: #B09372; --sys-gray: #93A39C;
+}
+
+/* Soft ambient light at the top of every page (no neon). It is painted on the page itself (html),
+   so the living background below (.ambient) can sit between it and the content. */
+html {
+  background:
+    radial-gradient(120% 55% at 50% -12%, var(--glow), transparent 62%),
+    radial-gradient(70% 40% at 100% 0%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body { background: transparent; min-height: 100vh; }
+
+/* Words on buttons filled with the tint: white in light mode, deep green on emerald in dark mode */
+button.primary, .button, .glow-button, .row .num.done, .pager a.next, .chip-toggle[aria-pressed="true"],
+.kind-toggle button[aria-pressed="true"], .move-button.save, .update-banner .update-now, .video-play,
+.dock-main, .dock .dock-button.dock-main { color: var(--on-tint); }
+
+/* Cards: a thin green outline, like glass */
+#app .widget:not(.add):not(.card-size), #app .group, #app .stats-card, #app .hero, #app .text-block, #app .card {
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow);
+}
+
+/* The coloured tiles you tap (stages, courses): their own colour, deepened towards the forest green,
+   so every colour sits calmly on the page */
+#app .widget.card-size.tinted {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 78%, #0B3B31) 0%, color-mix(in srgb, var(--c) 48%, #061411) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 12px 26px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Top bar ---------- */
+.nav-brand { font-weight: 700; letter-spacing: -0.02em; }
+#navBell .ic { width: 21px; height: 21px; }
+
+/* ---------- Home: the welcome ---------- */
+.greet { margin: 14px 4px 0; }
+.greet-title {
+  margin: 0; font-size: 30px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.15;
+}
+.greet-sub { margin-top: 4px; font-size: 15px; color: var(--secondary); }
+
+/* ---------- Home: the search bar ---------- */
+.home-search {
+  display: flex; align-items: center; gap: 10px; margin-top: 18px; min-height: 52px; padding: 0 16px;
+  border-radius: 18px; color: var(--secondary); font-size: 16px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.home-search .ic { width: 20px; height: 20px; flex: none; color: var(--tint); }
+.home-search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-search:active { transform: scale(0.985); }
+.home-search:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tint) 65%, transparent), var(--shadow); }
+
+/* ---------- Home: section labels ---------- */
+.section-label {
+  margin: 26px 4px 10px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--secondary);
+}
+.section-label + .widgets { margin-top: 0; }
+
+/* ---------- Home: the department cards, on emerald and teal glass ---------- */
+#app .widgets.depts { gap: 12px; }
+#app .widget.dept-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 136px; padding: 16px; border-radius: 22px; color: #FFFFFF;
+  background: linear-gradient(150deg, var(--from) 0%, var(--via) 55%, var(--to) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+              0 16px 30px -18px color-mix(in srgb, var(--via) 85%, transparent);
+}
+#app .widget.dept-card.shade-1 { --from: #23C47C; --via: #0F8A5A; --to: #0A4F3A; }  /* emerald */
+#app .widget.dept-card.shade-2 { --from: #19B9A6; --via: #0D7F77; --to: #08504D; }  /* teal */
+#app .widget.dept-card.shade-3 { --from: #2EA37F; --via: #166A55; --to: #0C3C32; }  /* a deeper forest green */
+/* the soft light inside the glass */
+#app .widget.dept-card::before {
+  content: ""; display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(90% 70% at 85% 0%, rgba(131, 245, 192, 0.30), transparent 60%),
+              linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 45%);
+}
+[dir="rtl"] #app .widget.dept-card::before {
+  background: radial-gradient(90% 70% at 15% 0%, rgba(131, 245, 192, 0.30), transparent 60%),
+              linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 45%);
+}
+#app .widget.dept-card::after { display: none; }
+#app .widget.dept-card .head { align-items: flex-start; }
+.dept-icon, .dept-arrow {
+  display: grid; place-items: center; flex: none; color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.dept-icon { width: 42px; height: 42px; border-radius: 13px; }
+.dept-icon .ic { width: 22px; height: 22px; }
+.dept-arrow { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
+.dept-arrow .ic { width: 15px; height: 15px; color: #FFFFFF; opacity: 0.95; }
+#app .widget.dept-card .title {
+  margin-top: auto; padding-top: 18px; color: #FFFFFF; font-size: 18px; font-weight: 700; line-height: 1.25;
+}
+#app a.widget.dept-card:active { transform: scale(0.97); }
+
+/* An odd one out at the end (Cybersecurity) spans both columns, as one wide row */
+#app .widgets.depts > .widget.dept-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1; min-height: 88px; display: flex; flex-direction: row; align-items: center; gap: 14px;
+}
+#app .widgets.depts > .widget.dept-card:last-child:nth-child(odd) .head { display: contents; }
+#app .widgets.depts > .widget.dept-card:last-child:nth-child(odd) .title { order: 2; flex: 1; margin: 0; padding: 0; }
+#app .widgets.depts > .widget.dept-card:last-child:nth-child(odd) .dept-arrow { order: 3; }
+
+/* ---------- Home: Statistics ---------- */
+#app .depts + .stats-card.usage-card { margin-top: 12px; }
+#app .stats-card.usage-card {
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--emerald) 13%, transparent), transparent 65%),
+    var(--surface);
+}
+[dir="rtl"] #app .stats-card.usage-card {
+  background:
+    radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--emerald) 13%, transparent), transparent 65%),
+    var(--surface);
+}
+.usage-card .kicker { color: var(--tint); }
+.usage-track i { background: color-mix(in srgb, var(--teal) 42%, transparent); }
+.usage-bar.today .usage-track i { background: linear-gradient(180deg, var(--mint), var(--emerald)); }
+
+/* Statistics on a department page: bars in the department's colour are kept; the card gets the glass */
+#app .stats-card:not(.usage-card) { border-radius: 22px; }
+
+/* ---------- The tab bar (home and a department) ---------- */
+.dock.tabbar {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px;
+  width: min(calc(100% - 32px), 26rem); padding: 6px; border-radius: 26px;
+  background: var(--surface-float);
+  box-shadow: inset 0 1px 0 var(--highlight), inset 0 0 0 1px var(--glass-line), 0 14px 34px -12px rgba(0, 0, 0, 0.35);
+}
+.tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 54px; padding: 6px 2px 5px; border: 0; border-radius: 20px; background: none; cursor: pointer;
+  color: var(--secondary); font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0;
+  -webkit-tap-highlight-color: transparent; transition: color 0.2s var(--ease), background 0.2s var(--ease), transform 0.15s var(--ease);
+}
+.tab .ic { width: 23px; height: 23px; }
+.tab-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+.tab:active { transform: scale(0.95); }
+.tab.is-here { color: var(--tint); }
+.tab .dock-dot { top: 7px; inset-inline-end: calc(50% - 17px); width: 8px; height: 8px; }
+@media (prefers-reduced-motion: reduce) { .tab, .home-search { transition: none; } }
+
+/* =====================================================================
+   MOTION
+   Only transform and opacity move (smooth at 60 frames a second), nothing
+   moves forever except the slow background, and everything stands still
+   for anyone who asks their device for less motion.
+   ===================================================================== */
+
+/* ---------- The living background: aurora glows and drifting specks ---------- */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.aurora {
+  position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; opacity: 0.55; will-change: transform;
+}
+.aurora-1 { top: -45vmax; inset-inline-start: -30vmax; background: radial-gradient(circle, color-mix(in srgb, var(--emerald) 22%, transparent) 0%, transparent 62%); }
+.aurora-2 { top: -35vmax; inset-inline-end: -40vmax; background: radial-gradient(circle, color-mix(in srgb, var(--teal) 20%, transparent) 0%, transparent 60%); }
+.specks {
+  position: absolute; inset: 0 0 auto; height: 200%; opacity: 0.35; will-change: transform;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 8%, var(--mint), transparent 100%),
+    radial-gradient(1px 1px at 78% 14%, var(--mint), transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 27%, var(--teal), transparent 100%),
+    radial-gradient(1px 1px at 88% 39%, var(--mint), transparent 100%),
+    radial-gradient(1.5px 1.5px at 22% 44%, var(--emerald), transparent 100%),
+    radial-gradient(1px 1px at 63% 6%, var(--teal), transparent 100%),
+    radial-gradient(1px 1px at 34% 36%, var(--mint), transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 22%, var(--emerald), transparent 100%);
+  background-size: 100% 50%; background-repeat: repeat;
+}
+:root:not([data-theme="dark"]) .specks { opacity: 0.18; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .specks { opacity: 0.35; } }
+:root[data-theme="light"] .aurora { opacity: 0.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-1 { animation: aurora-drift-1 38s ease-in-out infinite alternate; }
+  .aurora-2 { animation: aurora-drift-2 46s ease-in-out infinite alternate; }
+  .specks { animation: specks-rise 90s linear infinite; }
+}
+@keyframes aurora-drift-1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14vmax, 8vmax, 0) scale(1.15); } }
+@keyframes aurora-drift-2 { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-12vmax, 12vmax, 0) scale(0.95); } }
+@keyframes specks-rise { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+
+/* ---------- A new page: its parts rise in, one after another ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  #app.enter .rise { animation: rise 0.55s var(--ease) var(--d, 0ms) backwards; }
+  #app.enter .stat-fill { animation: grow-up 0.7s var(--ease) 0.15s backwards; transform-origin: 50% 100%; }
+  #app.enter .stat-bar:nth-child(2) .stat-fill { animation-delay: 0.2s; }
+  #app.enter .stat-bar:nth-child(3) .stat-fill { animation-delay: 0.25s; }
+  #app.enter .stat-bar:nth-child(4) .stat-fill { animation-delay: 0.3s; }
+  #app.enter .stat-bar:nth-child(n+5) .stat-fill { animation-delay: 0.35s; }
+  #app.enter .usage-track i { animation: grow-up 0.7s var(--ease) 0.2s backwards; transform-origin: 50% 100%; }
+  #app.enter .progress span { animation: grow-across 0.8s var(--ease) 0.25s backwards; transform-origin: 0 50%; }
+  [dir="rtl"] #app.enter .progress span { transform-origin: 100% 50%; }
+}
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.97); } }
+@keyframes grow-up { from { transform: scaleY(0); } }
+@keyframes grow-across { from { transform: scaleX(0); } }
+
+/* ---------- Department cards: a slow light inside, a glow when touched, icons that move ---------- */
+#app .widget.dept-card::before { inset: -25%; }
+@media (prefers-reduced-motion: no-preference) {
+  #app .widget.dept-card::before { animation: card-light 14s ease-in-out infinite alternate; }
+  #app .widget.dept-card.shade-2::before { animation-duration: 17s; animation-delay: -4s; }
+  #app .widget.dept-card.shade-3::before { animation-duration: 20s; animation-delay: -8s; }
+}
+@keyframes card-light { from { transform: translate3d(-8%, -4%, 0); } to { transform: translate3d(8%, 6%, 0); } }
+#app a.widget.dept-card { transition: transform 0.45s var(--spring), box-shadow 0.35s var(--ease); }
+#app a.widget.dept-card:active, #app a.widget.dept-card:focus-visible {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 1.5px color-mix(in srgb, var(--mint) 55%, transparent),
+              0 0 28px -4px color-mix(in srgb, var(--emerald) 60%, transparent);
+}
+.dept-icon .ic, .dept-arrow .ic { transition: transform 0.45s var(--spring); }
+#app a.widget.dept-card:active .dept-icon .ic { transform: rotate(-10deg) scale(1.12); }
+#app a.widget.dept-card:active .dept-arrow .ic { transform: translateX(3px); }
+[dir="rtl"] #app a.widget.dept-card:active .dept-arrow .ic { transform: scaleX(-1) translateX(3px); }
+@media (hover: hover) {
+  #app a.widget.dept-card:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 1px color-mix(in srgb, var(--mint) 35%, transparent), 0 18px 34px -16px color-mix(in srgb, var(--emerald) 70%, transparent); }
+  #app a.widget.dept-card:hover .dept-icon .ic { transform: rotate(-8deg) scale(1.08); }
+  #app a.widget.dept-card:hover .dept-arrow .ic { transform: translateX(3px); }
+  [dir="rtl"] #app a.widget.dept-card:hover .dept-arrow .ic { transform: scaleX(-1) translateX(3px); }
+  #app a.widget.card-size.tinted:hover { transform: translateY(-2px); }
+}
+/* stages and courses: a glow in their own colour when touched */
+#app a.widget.card-size.tinted:active { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent), 0 0 24px -6px color-mix(in srgb, var(--c) 70%, transparent); }
+
+/* ---------- The department card grows into the department's numbers card (home ↔ department) ---------- */
+::view-transition-group(dept-morph) { animation-duration: 0.5s; animation-timing-function: var(--ease); z-index: 3; }
+::view-transition-old(dept-morph), ::view-transition-new(dept-morph) { height: 100%; object-fit: cover; animation-duration: 0.5s; }
+
+/* ---------- Ripples ---------- */
+.ripple-layer { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 0; }
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--mint) 38%, transparent) 0%, transparent 70%);
+  transform: scale(0); opacity: 0.9; animation: ripple 0.65s var(--ease) forwards;
+}
+.dept-card .ripple, .card-size .ripple, .button .ripple, button.primary .ripple { background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, transparent 70%); }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+.tab, .dock-button, .home-search, .recent-card, .note-card, .chip, button.primary, .button, .glow-button { position: relative; }
+
+/* ---------- The tab bar: a green pill that glides to the chosen tab ---------- */
+.dock.tabbar { position: fixed; }
+.tab-indicator {
+  position: absolute; top: 6px; bottom: 6px; inset-inline-start: 6px; width: calc((100% - 12px - 6px) / 4);
+  border-radius: 20px; pointer-events: none;
+  background: color-mix(in srgb, var(--tint) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 18%, transparent), 0 0 18px -6px color-mix(in srgb, var(--emerald) 55%, transparent);
+  transform: translateX(calc(var(--pos, 0) * (100% + 2px)));
+  transition: transform 0.5s var(--spring);
+}
+[dir="rtl"] .tab-indicator { transform: translateX(calc(var(--pos, 0) * (-100% - 2px))); }
+.tab > :not(.tab-indicator):not(.ripple-layer) { position: relative; z-index: 1; }
+.tab.just-chosen .ic { animation: tab-pop 0.5s var(--spring); }
+@keyframes tab-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.15) translateY(-2px); } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator, .ripple { transition: none; animation: none; }
+  .tab.just-chosen .ic { animation: none; }
+  #app a.widget.dept-card:hover { transform: none; }
+}
+
+/* =====================================================================
+   NEW PAGES AND PARTS
+   ===================================================================== */
+
+/* ---------- A section's label with a link at its end ---------- */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.section-head .section-label { margin-bottom: 10px; }
+.section-more { font-size: 14px; font-weight: 600; }
+
+/* ---------- Recently opened: a row of small cards that scrolls sideways ---------- */
+.recent-strip {
+  display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  margin: 0 -16px; padding: 2px 16px 10px; scrollbar-width: none;
+}
+.recent-strip::-webkit-scrollbar { display: none; }
+.recent-card {
+  flex: 0 0 168px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 3px; overflow: hidden;
+  padding: 12px 14px; border-radius: 18px; color: var(--label); background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow); transition: transform 0.45s var(--spring);
+}
+.recent-card:active { transform: scale(0.96); }
+.recent-icon {
+  display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 6px; border-radius: 10px; flex: none;
+  color: var(--tint); background: color-mix(in srgb, var(--tint) 14%, transparent);
+}
+.recent-icon .ic { width: 17px; height: 17px; }
+.recent-icon.small { margin: 0; }
+.recent-title { font-size: 15px; font-weight: 650; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent-sub, .recent-when { font-size: 12px; color: var(--secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent-when { color: var(--tertiary); }
+.recent-list .row { align-items: center; gap: 12px; }
+.recent-ago { flex: none; }
+
+/* ---------- Notes ---------- */
+.note-card {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; margin-top: 12px; padding: 14px 16px; overflow: hidden;
+  border: 0; border-radius: 20px; text-align: start; font: inherit; color: var(--label); cursor: pointer;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--emerald) 10%, var(--surface)), var(--surface));
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow); transition: transform 0.45s var(--spring);
+}
+.note-card:active { transform: scale(0.98); }
+.note-card-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; color: var(--on-tint); background: var(--tint); }
+.note-card-icon .ic { width: 17px; height: 17px; }
+.note-card-title { display: block; font-size: 15px; font-weight: 650; }
+.note-card-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; font-size: 14px; color: var(--secondary); white-space: pre-line; overflow-wrap: anywhere; }
+.note-card.is-empty .note-card-icon { color: var(--tint); background: color-mix(in srgb, var(--tint) 15%, transparent); }
+.note-box { padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.note-head { display: flex; flex-direction: column; gap: 2px; margin: 0 2px 12px; }
+.note-head span { font-size: 13px; color: var(--secondary); }
+.note-sheet textarea { min-height: 180px; font-size: 16px; line-height: 1.5; }
+.note-status { min-height: 1.3em; margin: 8px 4px 0; font-size: 13px; color: var(--tint); }
+.note-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.note-actions .button { width: auto; min-width: 120px; margin: 0; padding: 0 22px; }
+.note-list .note-row { display: block; width: 100%; padding: 12px 16px; text-align: start; }
+.note-row-title { display: block; font-size: 16px; }
+.note-row .secondary { display: block; margin-top: 1px; }
+.note-row-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 14px; color: var(--secondary); white-space: pre-line; overflow-wrap: anywhere; }
+
+
+/* ---------- My library ---------- */
+.library-hero {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; padding: 16px; border-radius: 22px;
+  background: radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--emerald) 16%, transparent), transparent 65%), var(--surface);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow);
+}
+[dir="rtl"] .library-hero { background: radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--emerald) 16%, transparent), transparent 65%), var(--surface); }
+.library-hero-icon {
+  display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; color: #FFFFFF;
+  background: linear-gradient(150deg, #23C47C, #0F8A5A 60%, #0A4F3A); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.library-hero-icon .ic { width: 22px; height: 22px; }
+.library-hero .grow { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.library-hero b { font-size: 18px; letter-spacing: -0.02em; }
+.library-hero .add-files { width: auto; flex: none; margin: 0; min-height: 42px; padding: 0 16px; gap: 6px; font-size: 15px; cursor: pointer; }
+.add-files .ic { width: 18px; height: 18px; }
+.chips {
+  display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin: 14px -16px 0; padding: 2px 16px 4px; scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 36px; padding: 0 14px; overflow: hidden;
+  border: 0; border-radius: var(--r-pill); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  color: var(--label); background: var(--surface); box-shadow: inset 0 0 0 1px var(--glass-line);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.4s var(--spring);
+}
+.chip:active { transform: scale(0.94); }
+.chip .ic { width: 15px; height: 15px; color: var(--tint); }
+.chip small { font-size: 12px; font-weight: 600; color: var(--secondary); }
+.chip.is-on { color: var(--on-tint); background: var(--tint); box-shadow: none; }
+.chip.is-on .ic, .chip.is-on small { color: inherit; opacity: 0.85; }
+.chip-add { color: var(--tint); background: color-mix(in srgb, var(--tint) 12%, transparent); box-shadow: none; }
+.folder-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 4px 0; }
+.folder-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 17px; font-weight: 700; }
+.folder-title .ic { width: 18px; height: 18px; color: var(--tint); flex: none; }
+.library-list { margin-top: 14px; }
+.library-row { display: flex; align-items: center; }
+.library-row + .library-row { border-top: 1px solid var(--separator); }
+.library-row .row { flex: 1; min-width: 0; align-items: center; gap: 12px; }
+.library-row .row::after { display: none; }
+.library-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.library-row .secondary { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-icon.is-own { color: var(--teal); background: color-mix(in srgb, var(--teal) 15%, transparent); }
+.item-more {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-inline-end: 6px; padding: 0; border: 0; border-radius: 50%;
+  color: var(--secondary); background: none; cursor: pointer;
+}
+.item-more:active { background: var(--field); }
+.item-more .ic { width: 20px; height: 20px; }
+.library-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 14px; padding: 28px 20px; text-align: center; }
+.library-empty > .ic { width: 34px; height: 34px; color: var(--tint); margin-bottom: 4px; }
+.library-empty p { margin: 0; }
+/* the bookmark fills in once the lecture is in the library */
+#saveLecture[aria-pressed="true"] .ic { fill: currentColor; }
+/* a choice that deletes something: red */
+.sheet-option.is-danger { color: var(--red); }

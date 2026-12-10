@@ -1,0 +1,1697 @@
+{
+  "updated": "2026-12-10T16:30:35.648Z",
+  "stages": [
+    {
+      "id": "stage1",
+      "name": "Stage 1",
+      "color": "blue",
+      "courses": []
+    },
+    {
+      "id": "stage2",
+      "name": "Stage 2",
+      "color": "orange",
+      "courses": [
+        {
+          "id": "fg11",
+          "code": "Fg11",
+          "semester": 1,
+          "title": "البرمجة الكيانية",
+          "instructor": "اسراء رافع",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwmc9u9z",
+              "title": "lec 1",
+              "date": "2026-11-18",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 1 .pdf",
+                  "url": "files/cs/stage2/fg11/mwmc9rmz-lecture-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmcc4u2",
+              "title": "lec 2",
+              "date": "2026-11-18",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 2.pdf",
+                  "url": "files/cs/stage2/fg11/mwmcc235-lecture-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmccwdn",
+              "title": "lec 3",
+              "date": "2026-11-18",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 3.pdf",
+                  "url": "files/cs/stage2/fg11/mwmccthf-lecture-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmcdlty",
+              "title": "lec 4",
+              "date": "2026-11-18",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 4.pdf",
+                  "url": "files/cs/stage2/fg11/mwmcdja1-lecture-4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwv0lfgx",
+              "title": "lec 5",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "leature 5 new.pdf",
+                  "url": "files/cs/stage2/fg11/mwv0l9y7-leature-5-new.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwv0pg4i",
+              "title": "lec 6",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 6 constructor.pdf",
+                  "url": "files/cs/stage2/fg11/mwv0pdk6-lecture-6-constructor.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwv0ny8f",
+              "title": "lec 7",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lect7 new.pdf",
+                  "url": "files/cs/stage2/fg11/mwv0nvm0-lect7-new.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwv0v9jk",
+              "title": "lec 8",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lect 8 New.pdf",
+                  "url": "files/cs/stage2/fg11/mwv0v72h-lect-8-new.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwv0wjoo",
+              "title": "lec 9",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 10.pdf",
+                  "url": "files/cs/stage2/fg11/mwv0whcj-lecture-10.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwv0xfst",
+              "title": "lec 10",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture11(1).pdf",
+                  "url": "files/cs/stage2/fg11/mwv0xdh2-lecture11-1.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "lmwv0qrxa",
+              "title": "lab",
+              "date": "2026-11-24",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "----.pdf",
+                  "url": "files/cs/stage2/fg11-labs/mwv0qp7r-pdf"
+                }
+              ]
+            }
+          ],
+          "archive": {
+            "versions": [],
+            "removed": []
+          },
+          "lecturesOrdered": true
+        },
+        {
+          "id": "fg22",
+          "code": "Fg 22",
+          "semester": 1,
+          "title": "هياكل بيانات",
+          "instructor": "م.محمد باسم عمر",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwovj0e2",
+              "title": "LUC 1",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec1-DataStructure.pdf",
+                  "url": "files/cs/stage2/fg22/mwoviy0c-lec1-datastructure.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwovl06j",
+              "title": "LEC 2",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec2-Complexity analysis.pdf",
+                  "url": "files/cs/stage2/fg22/mwovkwo2-lec2-complexity-analysis.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwovmc51",
+              "title": "LEC 3",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lec3-Array-Pointer.pptx.pdf",
+                  "url": "files/cs/stage2/fg22/mwovltpv-lec3-array-pointer.pptx.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwovo4t7",
+              "title": "LEC 4",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec4-Expression_Parsing_Final.pdf",
+                  "url": "files/cs/stage2/fg22/mwq0qqs3-lec4-expression-parsing-final.pdf"
+                }
+              ],
+              "earlier": [
+                {
+                  "label": "lec4-Stack&Expression.pdf",
+                  "url": "files/cs/stage2/fg22/mwovnhtt-lec4-stack-expression.pdf",
+                  "commit": "113780d368587e0252b698ac99f6c9b6cc8a504b",
+                  "removedAt": "2026-11-21"
+                }
+              ]
+            },
+            {
+              "id": "lmwovp52j",
+              "title": "LEC 5",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec5-Queue_Lecture.pdf",
+                  "url": "files/cs/stage2/fg22/mwq0roij-lec5-queue-lecture.pdf"
+                }
+              ],
+              "earlier": [
+                {
+                  "label": "lec5-Queue..pptx (1).pdf",
+                  "url": "files/cs/stage2/fg22/mwovp0zk-lec5-queue..pptx-1.pdf",
+                  "commit": "f804dad3b1353b3f8b6214926fd8b69a810e2c08",
+                  "removedAt": "2026-11-21"
+                }
+              ]
+            },
+            {
+              "id": "lmwovq15b",
+              "title": "LEC 6",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec6-Circular queue.pptx.pdf",
+                  "url": "files/cs/stage2/fg22/mwovpygg-lec6-circular-queue.pptx.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwovrswe",
+              "title": "LEC 7",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec8-LinkedList.pptx.pdf",
+                  "url": "files/cs/stage2/fg22/mwovrl2l-lec8-linkedlist.pptx.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "lmwovw23s",
+              "title": "Lab 1",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec1_Array.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwovvzyc-lec1-array.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwovxls9",
+              "title": "Lab 2",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab.Lec.Stack.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwovxj9h-lab.lec.stack.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwovzeoi",
+              "title": "Lab 3",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "QueueProgram..pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwovzbo4-queueprogram..pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwow0zs6",
+              "title": "Lab 4",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "6- DelNodeAtMidOfLinkedList.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwow0iah-6-delnodeatmidoflinkedlist.pdf"
+                },
+                {
+                  "label": "3- AddNodeAtMidOfLinkedList.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwow0kk1-3-addnodeatmidoflinkedlist.pdf"
+                },
+                {
+                  "label": "4- DelFirstNodeOfLinkedList.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwow0n2f-4-delfirstnodeoflinkedlist.pdf"
+                },
+                {
+                  "label": "5- DelLastNodeOfLinkedList1.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwow0q8g-5-dellastnodeoflinkedlist1.pdf"
+                },
+                {
+                  "label": "1- AddNodeAtStartOfLinkedList.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwow0t5o-1-addnodeatstartoflinkedlist.pdf"
+                },
+                {
+                  "label": "2- AddNodeAtLastOfLinkedList.pdf",
+                  "url": "files/cs/stage2/fg22-labs/mwow0w9y-2-addnodeatlastoflinkedlist.pdf"
+                }
+              ]
+            }
+          ],
+          "lecturesOrdered": true
+        },
+        {
+          "id": "fg33",
+          "code": "Fg 33",
+          "semester": 1,
+          "title": "اساسيات قواعد بيانات",
+          "instructor": "م.م مصطفى لطيف فاضل",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwq01yeg",
+              "title": "Introduction lecture",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "New Microsoft PowerPoint Presentation.pdf",
+                  "url": "files/cs/stage2/fg33/mwq01q5f-new-microsoft-powerpoint-presentation.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwowibvl",
+              "title": "Lec 1",
+              "date": "2026-11-20",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec 1.pdf",
+                  "url": "files/cs/stage2/fg33/mwowi8qu-lec-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq03tn1",
+              "title": "Lec 2",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec 2 new.pdf",
+                  "url": "files/cs/stage2/fg33/mwq03qzb-lec-2-new.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq06qxm",
+              "title": "Lec 3",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lec4.pdf",
+                  "url": "files/cs/stage2/fg33/mwq06ndc-lec4.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "lmwq0gb7i",
+              "title": "Lab 1",
+              "date": "2026-11-21",
+              "summary": "امثله عملي 2",
+              "video": "",
+              "files": [
+                {
+                  "label": "امثلة 2.pdf",
+                  "url": "files/cs/stage2/fg33-labs/mwq0g604-امثلة-2.pdf"
+                },
+                {
+                  "label": "sum.pdf",
+                  "url": "files/cs/stage2/fg33-labs/mwq0g849-sum.pdf"
+                },
+                {
+                  "label": "امثلة 1(1).pdf",
+                  "url": "files/cs/stage2/fg33-labs/mwq0g9g1-امثلة-1-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq0kl0e",
+              "title": "Lab 2",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ملخص العملي الجزء الثاني .pdf",
+                  "url": "files/cs/stage2/fg33-labs/mwq0khzq-ملخص-العملي-الجزء-الثاني.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq0peyr",
+              "title": "EXISTS examples",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "exists example.pdf",
+                  "url": "files/cs/stage2/fg33-labs/mwq0pd4h-exists-example.pdf"
+                }
+              ]
+            }
+          ],
+          "lecturesOrdered": true,
+          "archive": {
+            "versions": [],
+            "removed": [
+              {
+                "id": "rmwq0iak0",
+                "kind": "lab",
+                "removedAt": "2026-11-21",
+                "item": {
+                  "id": "lmwq0atu5",
+                  "title": "Lab 1",
+                  "date": "2026-11-21",
+                  "summary": "امثلة عملي",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "امثلة 2.pdf",
+                      "url": "files/cs/stage2/fg33-labs/mwq0aqko-امثلة-2.pdf",
+                      "commit": "5b599d3c618b48b42a79c36c7890f2526a0ce980"
+                    },
+                    {
+                      "label": "امثلة 2(1).pdf",
+                      "url": "files/cs/stage2/fg33-labs/mwq0as6k-امثلة-2-1.pdf",
+                      "commit": "5b599d3c618b48b42a79c36c7890f2526a0ce980"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "fg44",
+          "code": "Fg 44",
+          "semester": 1,
+          "title": "معمارية الحاسوب",
+          "instructor": "أ.م.د فراس ليث",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwq0w7dg",
+              "title": "lec 1",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 1.pdf",
+                  "url": "files/cs/stage2/fg44/mwq0vx7j-lecture-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq13r2u",
+              "title": "lec 2",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 2(1).pdf",
+                  "url": "files/cs/stage2/fg44/mwq13opy-lecture-2-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq15adc",
+              "title": "lec 3",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 3(1).pdf",
+                  "url": "files/cs/stage2/fg44/mwq154x0-lecture-3-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq17692",
+              "title": "Lec 4",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 4(1).pdf",
+                  "url": "files/cs/stage2/fg44/mwq1731x-lecture-4-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq166cn",
+              "title": "Lec 5",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 5.pdf",
+                  "url": "files/cs/stage2/fg44/mwq160g9-lecture-5.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq17nzr",
+              "title": "Lec 6",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 6.pdf",
+                  "url": "files/cs/stage2/fg44/mwq17lfc-lecture-6.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq18nen",
+              "title": "Lec 7",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 7.pdf",
+                  "url": "files/cs/stage2/fg44/mwq18fpz-lecture-7.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq19vze",
+              "title": "Lec 8",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 8.pdf",
+                  "url": "files/cs/stage2/fg44/mwq19qyg-lecture-8.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq1b5ml",
+              "title": "Lec 9",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture 9.pdf",
+                  "url": "files/cs/stage2/fg44/mwq1akjl-lecture-9.pdf"
+                }
+              ]
+            }
+          ],
+          "lecturesOrdered": true
+        },
+        {
+          "id": "fg55",
+          "code": "Fg 55",
+          "semester": 1,
+          "title": "جرائم نظام البعث",
+          "instructor": "م.سعد حسين",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwq26vk9",
+              "title": "جرائم نظام البعث",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "‎⁨منهاج 16-10-23⁩_compressed.pdf",
+                  "url": "files/cs/stage2/fg55/mwq2637l-منهاج-16-10-23-compressed.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fg66",
+          "code": "Fg 66",
+          "semester": 1,
+          "title": "بروتوكولات الشبكة",
+          "instructor": "م.م. عمر عادل",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwq2ke4i",
+              "title": "Lec ppp",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Networks Protocols PPP.pdf",
+                  "url": "files/cs/stage2/fg66/mwq2kam0-networks-protocols-ppp.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq2lmqn",
+              "title": "Lec Osi",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OSI Layer_251213_134827.pdf",
+                  "url": "files/cs/stage2/fg66/mwq2lgp3-osi-layer-251213-134827.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq2pet2",
+              "title": "Lec Mac",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Networks Protocols MAC.pdf",
+                  "url": "files/cs/stage2/fg66/mwq2p5ak-networks-protocols-mac.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq2qvdi",
+              "title": "Lec IP",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Networks Protocols ip.pdf",
+                  "url": "files/cs/stage2/fg66/mwq2qfjr-networks-protocols-ip.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq2sbq4",
+              "title": "Lec ARP",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Networks Protocols ARP.pdf",
+                  "url": "files/cs/stage2/fg66/mwq2rv8p-networks-protocols-arp.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwq2uc29",
+              "title": "Lec http",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Networks Protocols HTTP.pdf",
+                  "url": "files/cs/stage2/fg66/mwq2tn8v-networks-protocols-http.pdf"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage3",
+      "name": "Stage 3",
+      "color": "green",
+      "courses": [
+        {
+          "id": "01",
+          "code": "01",
+          "semester": 1,
+          "title": "تطوير تطبيقات الموبايل",
+          "instructor": "قبس عامر",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwjf1rlc5",
+              "title": "LECTURE 1",
+              "date": "2026-10-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "UI Design System.pdf",
+                  "url": "files/cs/stage3/01/mwjf1rlc5-ui-design-system.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjf1rlc0",
+              "title": "LECTURE 2",
+              "date": "2026-10-04",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LECTURE 2 (7).pdf",
+                  "url": "files/cs/stage3/01/mwjf1rlc0-lecture-2-7.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjf1rlc1",
+              "title": "LECTURE 3",
+              "date": "2026-10-10",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LECTURE 3.pdf",
+                  "url": "files/cs/stage3/01/mwjf1rlc1-lecture-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjf1rlc2",
+              "title": "LECTURE 4",
+              "date": "2026-10-18",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LECTURE 4.pdf",
+                  "url": "files/cs/stage3/01/mwjf1rlc2-lecture-4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjf1rlc3",
+              "title": "LECTURE 5",
+              "date": "2026-11-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LECTURE 5 (4).pdf",
+                  "url": "files/cs/stage3/01/mwjf1rlc3-lecture-5-4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjf1rlc4",
+              "title": "LECTURE 6",
+              "date": "2026-11-12",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LECTURE 6 (3).pdf",
+                  "url": "files/cs/stage3/01/mwjf1rlc4-lecture-6-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwqhmp9c",
+              "title": "LECTURE 7",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LECTURE 7.pdf",
+                  "url": "files/cs/stage3/01/mwqhmmuy-lecture-7.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxahdqz5",
+              "title": "LECTURE 8",
+              "date": "2026-12-05",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Flutter StatefulWidget and TabBar Projects.pdf",
+                  "url": "files/cs/stage3/01/mxahdo5h-flutter-statefulwidget-and-tabbar-projects.pdf"
+                }
+              ]
+            }
+          ],
+          "lecturesOrdered": true
+        },
+        {
+          "id": "02",
+          "code": "02",
+          "semester": 1,
+          "title": "علم البيانات",
+          "instructor": "رشا عبدالله",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwkz4x430",
+              "title": "lec 1",
+              "date": "2026-10-14",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "المحاضرة الاولى علم البيانات.pdf",
+                  "url": "files/cs/stage3/02/mwkz4x430-المحاضرة-الاولى-علم-البيانات.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkz4x432",
+              "title": "lec 2",
+              "date": "2026-11-06",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "المحاضره الثانيه علم البيانات.pdf",
+                  "url": "files/cs/stage3/02/mwkz4x432-المحاضره-الثانيه-علم-البيانات.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkz4x431",
+              "title": "lec 3",
+              "date": "2026-11-13",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "المحاضره الثالثه علم البيانات.pdf",
+                  "url": "files/cs/stage3/02/mwkz4x431-المحاضره-الثالثه-علم-البيانات.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwqmhlm8",
+              "title": "lec 4",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "المحاضره الرابعة علم البيانات.pdf",
+                  "url": "files/cs/stage3/02/mwqmhj08-المحاضره-الرابعة-علم-البيانات.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmx3bbmjl",
+              "title": "lec 5",
+              "date": "2026-11-30",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "المحاضره الخامسة.pdf",
+                  "url": "files/cs/stage3/02/mx3bbjvv-المحاضره-الخامسة.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxahh8yn",
+              "title": "lec 6",
+              "date": "2026-12-05",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "المحاضره السادسه علم البيانات.pdf",
+                  "url": "files/cs/stage3/02/mxahh6a7-المحاضره-السادسه-علم-البيانات.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmwkz6teq0",
+              "title": "numpy",
+              "date": "2026-10-23",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "first lecture numpy.pdf",
+                  "url": "files/cs/stage3/02/mwkz6teq0-first-lecture-numpy.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmwkz6teq1",
+              "title": "pandas 1",
+              "date": "2026-11-13",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "panda 1.pdf",
+                  "url": "files/cs/stage3/02/mwkz6teq1-panda-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmwkz6teq2",
+              "title": "pandas 2",
+              "date": "2026-11-14",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "pandas 2.pdf",
+                  "url": "files/cs/stage3/02/mwkz6teq2-pandas-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmx3pwh09",
+              "title": "pandas 3",
+              "date": "2026-11-30",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "panda 3.pdf",
+                  "url": "files/cs/stage3/02-labs/mx3pweot-panda-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxahhupa",
+              "title": "matplotlib",
+              "date": "2026-12-05",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "matplotlib third.pdf",
+                  "url": "files/cs/stage3/02-labs/mxahhsn7-matplotlib-third.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "03",
+          "code": "03",
+          "semester": 1,
+          "title": "هندسة برمجيات",
+          "instructor": "لؤي ابراهيم , مهند داوود",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwkzandi0",
+              "title": "lecture 1",
+              "date": "2026-09-28",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture(NO.1)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzandi0-lecture-no.1-software-engineering-2026-2027.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzandi1",
+              "title": "lecture 2",
+              "date": "2026-10-03",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture(NO.2)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzandi1-lecture-no.2-software-engineering-2026-2027.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzandi2",
+              "title": "lecture 3",
+              "date": "2026-10-14",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture(NO.3)-Software Engineering-2025 - 2026.pdf",
+                  "url": "files/cs/stage3/03/mwkzandi2-lecture-no.3-software-engineering-2025-2026.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzandi3",
+              "title": "lecture 4",
+              "date": "2026-11-12",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture(NO.4)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzandi3-lecture-no.4-software-engineering-2026-2027.pdf"
+                },
+                {
+                  "label": "Lab(NO.4)-Software Engineering-2026 - 2027.pptx.pdf",
+                  "url": "files/cs/stage3/03/mx0hfx1q-lab-no.4-software-engineering-2026-2027.pptx.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzandi4",
+              "title": "lecture 5",
+              "date": "2026-11-12",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture(NO.5)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzandi4-lecture-no.5-software-engineering-2026-2027.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzandi5",
+              "title": "lecture 6",
+              "date": "2026-11-12",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lecture(NO.6)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzandi5-lecture-no.6-software-engineering-2026-2027.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmwkzh7dn0",
+              "title": "lab 1",
+              "date": "2026-09-25",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab(NO.1)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzh7dn0-lab-no.1-software-engineering-2026-2027.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmwkzh7dn1",
+              "title": "lab 2",
+              "date": "2026-09-25",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab(NO.2)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzh7dn1-lab-no.2-software-engineering-2026-2027.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmwkzh7dn2",
+              "title": "lab 3",
+              "date": "2026-10-14",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab(NO.3)-Software Engineering-2026 - 2027.pdf",
+                  "url": "files/cs/stage3/03/mwkzh7dn2-lab-no.3-software-engineering-2026-2027.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "code": "04",
+          "semester": 1,
+          "title": "نظم تشغيل",
+          "instructor": "اياد احمد",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwkzl5n61",
+              "title": "lec 1",
+              "date": "2026-10-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OS-Lec1.pdf",
+                  "url": "files/cs/stage3/04/mwkzl5n61-os-lec1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzl5n62",
+              "title": "lec 2",
+              "date": "2026-10-17",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OS-Lec2.pdf",
+                  "url": "files/cs/stage3/04/mwkzl5n62-os-lec2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzl5n63",
+              "title": "lec 3",
+              "date": "2026-10-23",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OS-Lec3.pdf",
+                  "url": "files/cs/stage3/04/mwkzl5n63-os-lec3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzl5n64",
+              "title": "lec 4",
+              "date": "2026-11-02",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OS-Lec4.pdf",
+                  "url": "files/cs/stage3/04/mwkzl5n64-os-lec4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzl5n60",
+              "title": "lec 5",
+              "date": "2026-11-07",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OS_Lec5.pdf",
+                  "url": "files/cs/stage3/04/mwkzl5n60-os-lec5.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmx3b9ye4",
+              "title": "lec 6",
+              "date": "2026-11-30",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "OS_Lec6.pdf",
+                  "url": "files/cs/stage3/04/mx3b9vf6-os-lec6.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxaiedh1",
+              "title": "lec 7",
+              "date": "2026-12-05",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lec7.pdf",
+                  "url": "files/cs/stage3/04/mxaieb3h-lec7.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "code": "05",
+          "semester": 1,
+          "title": "التبديل والتوجيه والاساسيات اللاسلكية",
+          "instructor": "وسام داوود",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwkzv24d0",
+              "title": "Part I",
+              "date": "2026-10-09",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Part I Introduction to Networking (2).pdf",
+                  "url": "files/cs/stage3/05/mwkzv24d0-part-i-introduction-to-networking-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzv24d1",
+              "title": "Part II (2)",
+              "date": "2026-10-10",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Part II Implementing Ethernet LANs_261010_144055.pdf",
+                  "url": "files/cs/stage3/05/mwkzv24d1-part-ii-implementing-ethernet-lans-261010-144055.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzv24d2",
+              "title": "Part III (3)",
+              "date": "2026-10-11",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Part III Implementing VLANs and STP.pdf",
+                  "url": "files/cs/stage3/05/mwkzv24d2-part-iii-implementing-vlans-and-stp.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwkzv24d3",
+              "title": "Part IV (4)",
+              "date": "2026-10-11",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Part IV IPv4 Addressing.pdf",
+                  "url": "files/cs/stage3/05/mwkzv24d3-part-iv-ipv4-addressing.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmwkzw3do0",
+              "title": "Labs Parts I to IV",
+              "date": "2026-10-13",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Hands-on Labs Parts I to IV_261013_121644.pdf",
+                  "url": "files/cs/stage3/05/mwkzw3do0-hands-on-labs-parts-i-to-iv-261013-121644.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "06",
+          "code": "06",
+          "semester": 1,
+          "title": "برمجة مواقع 2",
+          "instructor": "حارث عبدالله",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwqhtho22",
+              "title": "Lecture 1",
+              "date": "2026-10-10",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture One.pdf",
+                  "url": "files/cs/stage3/06/mwqhtho22-lecture-one.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwqhtho23",
+              "title": "LECTURE 2 (osi model)",
+              "date": "2026-10-16",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "osi_lec5.pdf",
+                  "url": "files/cs/stage3/06/mwqhtho23-osi-lec5.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwqhtho20",
+              "title": "LECTURE 3 (input validation)",
+              "date": "2026-11-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "التحقق من صحة المدخلات (Input Validation).pdf",
+                  "url": "files/cs/stage3/06/mwqhtho20-التحقق-من-صحة-المدخلات-input-validation.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwqhtho21",
+              "title": "LECTURE 4",
+              "date": "2026-11-12",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "HTTP- cach and FTP.pdf",
+                  "url": "files/cs/stage3/06/mwqhtho21-http-cach-and-ftp.pdf"
+                }
+              ]
+            }
+          ],
+          "lecturesOrdered": true,
+          "hasLabs": true,
+          "labs": []
+        }
+      ],
+      "schedule": [
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "09:00",
+          "end": "11:00",
+          "kind": "lab",
+          "room": "مختبر 4",
+          "teacher": "قبس عامر",
+          "group": "A",
+          "course": "01",
+          "id": "kmx9cm4pz"
+        },
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "09:00",
+          "end": "11:00",
+          "kind": "lab",
+          "room": "مختبر 2",
+          "teacher": "حارث عبدالله",
+          "group": "B",
+          "course": "06",
+          "id": "kmx9cnhpt"
+        },
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "11:00",
+          "end": "13:00",
+          "kind": "lecture",
+          "room": "قاعة رقم 3",
+          "course": "03",
+          "id": "kmx9coska"
+        },
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "13:00",
+          "end": "15:00",
+          "kind": "lab",
+          "room": "مختبر 5",
+          "group": "B",
+          "course": "03",
+          "id": "kmx9cuob0"
+        },
+        {
+          "id": "kmx9cvuoi",
+          "semester": 1,
+          "day": 0,
+          "start": "13:00",
+          "end": "15:00",
+          "kind": "lab",
+          "room": "مختبر 2",
+          "group": "A",
+          "course": "06"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "قاعة 3",
+          "course": "06",
+          "id": "kmx9cxmuc"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 5",
+          "group": "A",
+          "course": "04",
+          "id": "kmx9cyzur"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lecture",
+          "room": "مختبر 4",
+          "group": "B",
+          "course": "01",
+          "id": "kmx9d0j8a"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "12:30",
+          "end": "14:30",
+          "kind": "lecture",
+          "room": "قاعة 3",
+          "course": "01",
+          "id": "kmx9d1kkb",
+          "cancelled": [
+            {
+              "date": "2026-12-07"
+            }
+          ]
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 5",
+          "group": "A",
+          "course": "03",
+          "id": "kmx9d2uqm"
+        },
+        {
+          "id": "kmx9d3tq8",
+          "semester": 1,
+          "day": 2,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 4",
+          "group": "B",
+          "course": "04"
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "kind": "lecture",
+          "room": "قاعة 3",
+          "course": "04",
+          "id": "kmx9d4ouc"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 4",
+          "group": "A",
+          "course": "02",
+          "id": "kmx9d62uv"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 5",
+          "group": "B",
+          "course": "05",
+          "id": "kmx9d6l3d"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 5",
+          "group": "A",
+          "course": "05",
+          "id": "kmx9d7ii3"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 4",
+          "group": "B",
+          "course": "02",
+          "id": "kmx9d85ps"
+        },
+        {
+          "semester": 1,
+          "day": 4,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "قاعة 3",
+          "course": "02",
+          "id": "kmx9d9anz"
+        },
+        {
+          "semester": 1,
+          "day": 4,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lecture",
+          "room": "قاعة 3",
+          "course": "05",
+          "id": "kmx9d9uew"
+        }
+      ],
+      "dates": [
+        {
+          "id": "qmxbg3sq5",
+          "kind": "quiz",
+          "date": "2026-12-20",
+          "note": "مادة الامتحان: المختبر الاول",
+          "course": "06"
+        },
+        {
+          "kind": "discussion",
+          "date": "2026-12-27",
+          "note": "المناقشة النهائية لمشاريع برمجة المواقع",
+          "course": "06",
+          "id": "qmxcwo817"
+        },
+        {
+          "kind": "midterm",
+          "date": "2026-12-28",
+          "note": "الفئة المعنية بالامتحان: جميع الاشخاص المتغيبين عن الامتحان الاول.\nالمادة المطلوبة: جميع المحاضرات.",
+          "course": "06",
+          "id": "qmxcwq38n"
+        },
+        {
+          "id": "qmxg30nip",
+          "kind": "quiz",
+          "date": "2026-12-14",
+          "time": "12:30",
+          "room": "3",
+          "note": "محاضرة 7 و 8",
+          "course": "01"
+        },
+        {
+          "kind": "discussion",
+          "date": "2026-12-13",
+          "time": "11:00",
+          "room": "3",
+          "note": "مناقشة نهائية لكل الطلاب",
+          "course": "03",
+          "id": "qmxg31jzv"
+        },
+        {
+          "kind": "quiz",
+          "date": "2026-12-16",
+          "time": "08:30",
+          "room": "مختبر 5",
+          "note": "كوز عملي كل كروب يختار مختبر واحد يمتحنون بيه في حال عدم الاتفاق على مختبر معين تختار من عدها",
+          "course": "05",
+          "id": "qmxg33uy7"
+        },
+        {
+          "kind": "midterm",
+          "date": "2026-12-17",
+          "time": "10:30",
+          "room": "3",
+          "note": "الجزء الاول كاملا (3 فصول)",
+          "course": "05",
+          "id": "qmxg35v1n"
+        },
+        {
+          "kind": "midterm",
+          "date": "2026-12-13",
+          "note": "اعادة الامتحان",
+          "course": "02",
+          "id": "qmxhrtw71"
+        },
+        {
+          "kind": "quiz",
+          "date": "2026-12-13",
+          "note": "ملزمة matplot",
+          "course": "02",
+          "id": "qmxhruk8o"
+        },
+        {
+          "kind": "discussion",
+          "date": "2026-12-14",
+          "note": "من البيانات إلى المعرفة\nمعرض مشاريع علم بيانات\n( تحسب درجة للمناقشة ايضا)",
+          "course": "02",
+          "id": "qmxhrwui0"
+        }
+      ]
+    },
+    {
+      "id": "stage4",
+      "name": "Stage 4",
+      "color": "purple",
+      "courses": []
+    }
+  ],
+  "announcements": []
+}

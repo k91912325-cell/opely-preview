@@ -1,0 +1,1613 @@
+{
+  "updated": "2026-12-10T17:51:46.270Z",
+  "stages": [
+    {
+      "id": "stage1",
+      "name": "Stage 1",
+      "color": "blue",
+      "courses": []
+    },
+    {
+      "id": "stage2",
+      "name": "Stage 2",
+      "color": "orange",
+      "courses": [
+        {
+          "id": "ai013",
+          "code": "AI 013",
+          "semester": 1,
+          "title": "Neural Networks",
+          "instructor": "Dr. Ahmed Saadi",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwjphcb20",
+              "title": "L1 ( Main Concepts )",
+              "date": "2026-09-27",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "NN L1.pdf",
+                  "url": "files/ai/stage2/ai013/mwjphcb20-nn-l1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjphcb21",
+              "title": "L2 ( Perceptron )",
+              "date": "2026-10-04",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "NN L2.pdf",
+                  "url": "files/ai/stage2/ai013/mwjphcb21-nn-l2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjphcb22",
+              "title": "L3 ( Activation functions )",
+              "date": "2026-10-25",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "NN L3.pdf",
+                  "url": "files/ai/stage2/ai013/mwjphcb22-nn-l3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjphcb23",
+              "title": "L4 ( Network Architecture )",
+              "date": "2026-11-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "NN L4.pdf",
+                  "url": "files/ai/stage2/ai013/mwjphcb23-nn-l4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjpq9p6",
+              "title": "L5 ( Loss Function )",
+              "date": "2026-11-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "NN L5.pdf",
+                  "url": "files/ai/stage2/ai013/mwjpq2cq-nn-l5.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmx0gdv8v",
+              "title": "L6 ( Back propagation )",
+              "date": "2026-11-28",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "5.pdf",
+                  "url": "files/ai/stage2/ai013/mx0gdiit-5.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmxbzhqh10",
+              "title": "Lab 1 ( Sum of products )",
+              "date": "2026-09-27",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab 1 NN.pdf",
+                  "url": "files/ai/stage2/ai013/mxbzhqh10-lab-1-nn.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmxbzhqh11",
+              "title": "Lab 2 ( Single-Layer Perceptron )",
+              "date": "2026-10-04",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab 2: Single-Layer Perceptron N.N.pdf",
+                  "url": "files/ai/stage2/ai013/mxbzhqh11-lab-2-single-layer-perceptron-n.n.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmxbzhqh12",
+              "title": "Lab 3 ( Activation Functions )",
+              "date": "2026-10-25",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab 3: Activation Functions N.N.pdf",
+                  "url": "files/ai/stage2/ai013/mxbzhqh12-lab-3-activation-functions-n.n.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxf2lxp6",
+              "title": "Lab 4 ( Activation functions 2 )",
+              "date": "2026-11-19",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab_4_examples.pdf",
+                  "url": "files/ai/stage2/ai013-labs/mxf2luo7-lab-4-examples.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxf2nxwj",
+              "title": "Lab 5 ( Loss Functions )",
+              "date": "2026-11-26",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "lab-5 loss function.pdf",
+                  "url": "files/ai/stage2/ai013-labs/mxf2ntcp-lab-5-loss-function.pdf"
+                }
+              ]
+            }
+          ],
+          "archive": {
+            "versions": [],
+            "removed": [
+              {
+                "id": "rmwjoah8d",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjo288z1",
+                  "title": "NN L3",
+                  "date": "2026-11-07",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "NN L3.pdf",
+                      "url": "files/ai/stage2/ai013/mwjo288z1-nn-l3.pdf",
+                      "commit": "70c93cb755df8759b7a04577b87252079323cde5"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "rmwjo9e2m",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjo288z2",
+                  "title": "NN L4",
+                  "date": "2026-11-07",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "NN L4.pdf",
+                      "url": "files/ai/stage2/ai013/mwjo288z2-nn-l4.pdf",
+                      "commit": "2b4aa2929dda5802d8e4321491141462f38e968b"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "rmwjo95tb",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjo288z0",
+                  "title": "NN L2",
+                  "date": "2026-11-07",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "NN L2.pdf",
+                      "url": "files/ai/stage2/ai013/mwjo288z0-nn-l2.pdf",
+                      "commit": "a83895e1decd28d0549c36b6fcaa32e618165153"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "rmwjo8bej",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjnz6fs2",
+                  "title": "Perceptron_From_Scratch_Lecture_2 (1)",
+                  "date": "2026-11-07",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "Perceptron_From_Scratch_Lecture_2 (1).pdf",
+                      "url": "files/ai/stage2/ai013/mwjnz6fs2-perceptron-from-scratch-lecture-2-1.pdf",
+                      "commit": "3d082d2217edcbd4097c5148266a4d2f41def89d"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "rmwjo79mr",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjnz6fs1",
+                  "title": "Network_Architecture_Lecture_04",
+                  "date": "2026-11-07",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "Network_Architecture_Lecture_04.pdf",
+                      "url": "files/ai/stage2/ai013/mwjnz6fs1-network-architecture-lecture-04.pdf",
+                      "commit": "32997f735154187e7d849e385560708c05a5018e"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "rmwjo6e0r",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjnz6fs0",
+                  "title": "Activation_Functions_Lecture3",
+                  "date": "2026-11-07",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "Activation_Functions_Lecture3.pdf",
+                      "url": "files/ai/stage2/ai013/mwjnz6fs0-activation-functions-lecture3.pdf",
+                      "commit": "f7514ffc336eab9d945b135170ac378959f2859f"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "rmwjo4g14",
+                "kind": "lecture",
+                "removedAt": "2026-11-16",
+                "item": {
+                  "id": "lmwjkb4vf",
+                  "title": "L1 ( Main concepts )",
+                  "date": "2026-09-27",
+                  "summary": "",
+                  "video": "",
+                  "files": [
+                    {
+                      "label": "NN L1.pdf",
+                      "url": "files/ai/stage2/ai013/mwjkaq3t-nn-l1.pdf",
+                      "commit": "6a69a9276e8f81af517ef66cfe0945393d050200"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ai014",
+          "code": "AI 014",
+          "semester": 1,
+          "title": "Data Structure",
+          "instructor": "Dr. Mustafa abdulfattah",
+          "sources": [
+            {
+              "label": "Date Structures and Algorithm Analytics in C++ by Mark Allen",
+              "url": "files/ai/stage2/ai014/mwjqin2u-datastructures.pdf"
+            }
+          ],
+          "lectures": [
+            {
+              "id": "lmwjq5ibu0",
+              "title": "L1 ( Introduction )",
+              "date": "2026-10-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "1.pdf",
+                  "url": "files/ai/stage2/ai014/mwjq5ibu0-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjq5ibu1",
+              "title": "L2 ( Algorithms and Complexity )",
+              "date": "2026-10-07",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "2.pdf",
+                  "url": "files/ai/stage2/ai014/mwjq5ibu1-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjq5ibu2",
+              "title": "L3 ( Arrays and Pointers )",
+              "date": "2026-10-14",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "3.pdf",
+                  "url": "files/ai/stage2/ai014/mwjq5ibu2-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjq5ibu3",
+              "title": "L4 ( Linked List )",
+              "date": "2026-10-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "4.pdf",
+                  "url": "files/ai/stage2/ai014/mwjq5ibu3-4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjq5ibu4",
+              "title": "L5 ( Linked List Operations Algorithms )",
+              "date": "2026-10-28",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "5.pdf",
+                  "url": "files/ai/stage2/ai014/mwjq5ibu4-5.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwjq5ibu5",
+              "title": "L6 ( Stack )",
+              "date": "2026-11-10",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "6.pdf",
+                  "url": "files/ai/stage2/ai014/mwjq5ibu5-6.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwszkmqt",
+              "title": "L7 ( Queue )",
+              "date": "2026-11-19",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "7.pdf",
+                  "url": "files/ai/stage2/ai014/mwszkjkc-7.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxhrpaw9",
+              "title": "L8 ( Tree )",
+              "date": "2026-12-10",
+              "summary": "الخوارزمية حذف",
+              "video": "",
+              "files": [
+                {
+                  "label": "8.pdf",
+                  "url": "files/ai/stage2/ai014/mxhrp78d-8.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmwjqeabw0",
+              "title": "Basics arrays",
+              "date": "2026-10-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Dictionary .ipynb",
+                  "url": "files/ai/stage2/ai014/mwjqeabw0-dictionary.ipynb"
+                },
+                {
+                  "label": "List.ipynb",
+                  "url": "files/ai/stage2/ai014/mwjqeabw2-list.ipynb"
+                },
+                {
+                  "label": "Set.ipynb",
+                  "url": "files/ai/stage2/ai014/mwjqeabw3-set.ipynb"
+                },
+                {
+                  "label": "Tuple.ipynb",
+                  "url": "files/ai/stage2/ai014/mwjqeabw5-tuple.ipynb"
+                }
+              ]
+            },
+            {
+              "id": "bmwjqeabw1",
+              "title": "Linked List",
+              "date": "2026-10-28",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Linked list.ipynb",
+                  "url": "files/ai/stage2/ai014/mwjqeabw1-linked-list.ipynb"
+                }
+              ]
+            },
+            {
+              "id": "bmwjqeabw2",
+              "title": "STACK",
+              "date": "2026-11-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "STACK.ipynb",
+                  "url": "files/ai/stage2/ai014/mwjqeabw4-stack.ipynb"
+                }
+              ]
+            },
+            {
+              "id": "lmx3djl0i",
+              "title": "Queue",
+              "date": "2026-11-19",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "QUEUE 2.ipynb",
+                  "url": "files/ai/stage2/ai014-labs/mx3dji66-queue-2.ipynb"
+                }
+              ]
+            },
+            {
+              "id": "lmx3dhc0f",
+              "title": "مجموعة اسئلة عن (List, Linked lists, Stack, Queue )",
+              "date": "2026-11-30",
+              "summary": "نرفق لكم ملفاً يضم 80 سؤالاً عملياً متنوعاً في مادة هياكل البيانات. تتناول الأسئلة مواقف واقعية ومشكلات تُحل بكتابة برامج بلغة Python باستخدام بيانات رقمية.\nتتوزّع الأسئلة على أربعة موضوعات، بواقع 20 سؤالاً لكل موضوع:\nالمكدّس (Stack)\nالطابور (Queue)\nالقائمة (List)\nالقائمة المرتبطة (Linked List)\nتهدف هذه الأسئلة إلى مساعدتكم وتدريبكم على فهم آلية عمل كل هيكل من هياكل البيانات وتطبيق العمليات الأساسية عليه. عند حل كل سؤال، حدّدوا العمليات المطلوبة، ونفّذوها بالترتيب الوارد في السؤال، ثم اختبروا برامجكم بالبيانات المعطاة وتحقّقوا من صحة المخرجات.",
+              "video": "",
+              "files": [
+                {
+                  "label": "Data_Structures_80_scenarios.pdf",
+                  "url": "files/ai/stage2/ai014-labs/mx3dh9ja-data-structures-80-scenarios.pdf"
+                }
+              ]
+            }
+          ],
+          "labsOrdered": true,
+          "lecturesOrdered": true
+        },
+        {
+          "id": "ai15",
+          "code": "AI 15",
+          "semester": 1,
+          "title": "OOP",
+          "instructor": "Dr. Zaidoon Tariq",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwm21t5s0",
+              "title": "Lecture 1 ( Introduction )",
+              "date": "2026-10-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 1.pdf",
+                  "url": "files/ai/stage2/ai15/mwm21t5s0-lecture-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwm21t5s1",
+              "title": "Lecture 2 ( Attributes & Methods )",
+              "date": "2026-10-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 2.pdf",
+                  "url": "files/ai/stage2/ai15/mwm21t5s1-lecture-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwm21t5s2",
+              "title": "Lecture 3 ( Constructors )",
+              "date": "2026-10-16",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 3.pdf",
+                  "url": "files/ai/stage2/ai15/mwm21t5s2-lecture-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwm21t5s3",
+              "title": "Lecture 4 ( Encapsulation )",
+              "date": "2026-10-22",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 4.pdf",
+                  "url": "files/ai/stage2/ai15/mwm21t5s3-lecture-4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwm21t5s4",
+              "title": "Lecture 5 ( Encapsulation 2 )",
+              "date": "2026-10-29",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 5.pdf",
+                  "url": "files/ai/stage2/ai15/mwm21t5s4-lecture-5.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwm21t5s5",
+              "title": "Lecture 6 ( Inheritance )",
+              "date": "2026-11-05",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 6.pdf",
+                  "url": "files/ai/stage2/ai15/mwm21t5s5-lecture-6.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxbzul0e",
+              "title": "L7 ( super in inheritance )",
+              "date": "2026-11-16",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 7.pdf",
+                  "url": "files/ai/stage2/ai15/mxbzu5dj-lecture-7.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxbzw8xe",
+              "title": "L8 ( polymorphism )",
+              "date": "2026-11-30",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lecture 8.pdf",
+                  "url": "files/ai/stage2/ai15/mxbzvob8-lecture-8.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmwmktx0p0",
+              "title": "01 Introduction",
+              "date": "2026-10-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "01_Introduction.pdf",
+                  "url": "files/ai/stage2/ai15/mwmktx0p0-01-introduction.pdf"
+                },
+                {
+                  "label": "01_create_one_object.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p3-01-create-one-object.py"
+                },
+                {
+                  "label": "02_create_two_objects.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p4-02-create-two-objects.py"
+                },
+                {
+                  "label": "03_print_object_and_class.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p5-03-print-object-and-class.py"
+                },
+                {
+                  "label": "04_three_objects_different_addresses.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p6-04-three-objects-different-addresses.py"
+                },
+                {
+                  "label": "05_one_class_attribute.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p7-05-one-class-attribute.py"
+                },
+                {
+                  "label": "06_two_class_attributes.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p8-06-two-class-attributes.py"
+                },
+                {
+                  "label": "07_three_class_attributes.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p9-07-three-class-attributes.py"
+                },
+                {
+                  "label": "08_attribute_data_types.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pa-08-attribute-data-types.py"
+                },
+                {
+                  "label": "09_shared_attribute_three_objects.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pb-09-shared-attribute-three-objects.py"
+                },
+                {
+                  "label": "10_two_objects_two_attributes.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pc-10-two-objects-two-attributes.py"
+                },
+                {
+                  "label": "11_change_attribute_in_one_object.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pd-11-change-attribute-in-one-object.py"
+                },
+                {
+                  "label": "12_different_color_per_object.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pe-12-different-color-per-object.py"
+                },
+                {
+                  "label": "13_default_value_vs_object_value.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pf-13-default-value-vs-object-value.py"
+                }
+              ]
+            },
+            {
+              "id": "bmwmktx0p1",
+              "title": "02 Methods and Attributes",
+              "date": "2026-10-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "02_Methods_and_Attributes.pdf",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1-02-methods-and-attributes.pdf"
+                },
+                {
+                  "label": "01_one_method.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pg-01-one-method.py"
+                },
+                {
+                  "label": "02_two_methods.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0ph-02-two-methods.py"
+                },
+                {
+                  "label": "03_robot_move_stop.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pi-03-robot-move-stop.py"
+                },
+                {
+                  "label": "04_drone_takeoff_land.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pj-04-drone-takeoff-land.py"
+                },
+                {
+                  "label": "05_car_three_methods.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pk-05-car-three-methods.py"
+                },
+                {
+                  "label": "06_vacuum_robot.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pl-06-vacuum-robot.py"
+                },
+                {
+                  "label": "07_medical_robot.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pm-07-medical-robot.py"
+                },
+                {
+                  "label": "08_attribute_and_method.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pn-08-attribute-and-method.py"
+                },
+                {
+                  "label": "09_smartphone_attribute_and_methods.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0po-09-smartphone-attribute-and-methods.py"
+                },
+                {
+                  "label": "10_drone_attributes_and_methods.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pp-10-drone-attributes-and-methods.py"
+                },
+                {
+                  "label": "11_student_attributes_and_methods.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pq-11-student-attributes-and-methods.py"
+                },
+                {
+                  "label": "12_self_read_attribute.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pr-12-self-read-attribute.py"
+                },
+                {
+                  "label": "13_drone_show_status.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0ps-13-drone-show-status.py"
+                },
+                {
+                  "label": "14_self_two_objects.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pt-14-self-two-objects.py"
+                },
+                {
+                  "label": "15_method_sets_attribute.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pu-15-method-sets-attribute.py"
+                },
+                {
+                  "label": "16_method_increments_attribute.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pv-16-method-increments-attribute.py"
+                },
+                {
+                  "label": "17_FIX_THE_BUGS_accelerate.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pw-17-fix-the-bugs-accelerate.py"
+                },
+                {
+                  "label": "18_accelerate_and_show.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0px-18-accelerate-and-show.py"
+                },
+                {
+                  "label": "19_drone_rise.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0py-19-drone-rise.py"
+                },
+                {
+                  "label": "20_smartphone_battery.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0pz-20-smartphone-battery.py"
+                },
+                {
+                  "label": "21_accelerate_and_brake.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p10-21-accelerate-and-brake.py"
+                },
+                {
+                  "label": "22_three_cars_independent_state.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p11-22-three-cars-independent-state.py"
+                },
+                {
+                  "label": "23_bank_account.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p12-23-bank-account.py"
+                },
+                {
+                  "label": "24_robot_two_attributes.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p13-24-robot-two-attributes.py"
+                },
+                {
+                  "label": "25_robot_move_stop_charge.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p14-25-robot-move-stop-charge.py"
+                },
+                {
+                  "label": "26_two_robots.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p15-26-two-robots.py"
+                },
+                {
+                  "label": "27_drone_takeoff_rise_land.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p16-27-drone-takeoff-rise-land.py"
+                },
+                {
+                  "label": "28_drone_three_attributes.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p17-28-drone-three-attributes.py"
+                },
+                {
+                  "label": "29_face_attendance.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p18-29-face-attendance.py"
+                },
+                {
+                  "label": "30_speech_recognizer.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p19-30-speech-recognizer.py"
+                },
+                {
+                  "label": "31_autonomous_car.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1a-31-autonomous-car.py"
+                },
+                {
+                  "label": "32_sorting_robot.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1b-32-sorting-robot.py"
+                },
+                {
+                  "label": "33_calculator_x_y.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1c-33-calculator-x-y.py"
+                },
+                {
+                  "label": "34_double_parameter.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1d-34-double-parameter.py"
+                },
+                {
+                  "label": "35_power_calculator_return.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1e-35-power-calculator-return.py"
+                },
+                {
+                  "label": "36_electric_car_cost.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1f-36-electric-car-cost.py"
+                },
+                {
+                  "label": "37_robot_move_and_time.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1g-37-robot-move-and-time.py"
+                },
+                {
+                  "label": "38_safe_divide.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1h-38-safe-divide.py"
+                },
+                {
+                  "label": "39_pass_or_fail.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1i-39-pass-or-fail.py"
+                },
+                {
+                  "label": "40_grade_classifier.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1j-40-grade-classifier.py"
+                },
+                {
+                  "label": "41_robot_move_validation.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1k-41-robot-move-validation.py"
+                },
+                {
+                  "label": "42_traffic_light_match.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1l-42-traffic-light-match.py"
+                },
+                {
+                  "label": "43_sum_odd.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1m-43-sum-odd.py"
+                },
+                {
+                  "label": "44_factorial.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1n-44-factorial.py"
+                },
+                {
+                  "label": "45_count_even_odd.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1o-45-count-even-odd.py"
+                },
+                {
+                  "label": "46_sum_even_odd_two_calculators.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1p-46-sum-even-odd-two-calculators.py"
+                },
+                {
+                  "label": "47_student_total_and_result.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1q-47-student-total-and-result.py"
+                },
+                {
+                  "label": "48_calculator_dispatch.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1r-48-calculator-dispatch.py"
+                },
+                {
+                  "label": "49_student_check_result.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1s-49-student-check-result.py"
+                },
+                {
+                  "label": "50_car_drive_check.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1t-50-car-drive-check.py"
+                },
+                {
+                  "label": "51_robot_battery_operate.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1u-51-robot-battery-operate.py"
+                },
+                {
+                  "label": "52_calculator_process_list.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1v-52-calculator-process-list.py"
+                },
+                {
+                  "label": "53_robot_route.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1w-53-robot-route.py"
+                },
+                {
+                  "label": "54_number_triangle.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1x-54-number-triangle.py"
+                },
+                {
+                  "label": "55_repeated_number_triangle.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1y-55-repeated-number-triangle.py"
+                },
+                {
+                  "label": "56_binary_triangle.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p1z-56-binary-triangle.py"
+                },
+                {
+                  "label": "57_star_diamond_half.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p20-57-star-diamond-half.py"
+                },
+                {
+                  "label": "58_twelve_patterns_menu.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p21-58-twelve-patterns-menu.py"
+                },
+                {
+                  "label": "59_calculator_setup_range.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p22-59-calculator-setup-range.py"
+                },
+                {
+                  "label": "60_calculator_setup_process.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p23-60-calculator-setup-process.py"
+                },
+                {
+                  "label": "61_star_pattern_setup.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p24-61-star-pattern-setup.py"
+                }
+              ]
+            },
+            {
+              "id": "bmwmktx0p2",
+              "title": "03 Constructors",
+              "date": "2026-10-16",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "03_Constructors.pdf",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2-03-constructors.pdf"
+                },
+                {
+                  "label": "01_without_constructor.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p25-01-without-constructor.py"
+                },
+                {
+                  "label": "02_first_init.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p26-02-first-init.py"
+                },
+                {
+                  "label": "03_robot_init.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p27-03-robot-init.py"
+                },
+                {
+                  "label": "04_change_after_init.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p28-04-change-after-init.py"
+                },
+                {
+                  "label": "05_list_of_objects.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p29-05-list-of-objects.py"
+                },
+                {
+                  "label": "06_tuple_of_objects.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2a-06-tuple-of-objects.py"
+                },
+                {
+                  "label": "07_dict_of_objects.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2b-07-dict-of-objects.py"
+                },
+                {
+                  "label": "08_find_best_student.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2c-08-find-best-student.py"
+                },
+                {
+                  "label": "09_list_attribute_stack.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2d-09-list-attribute-stack.py"
+                },
+                {
+                  "label": "10_dict_attribute_marks.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2e-10-dict-attribute-marks.py"
+                },
+                {
+                  "label": "11_two_students_marks.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2f-11-two-students-marks.py"
+                },
+                {
+                  "label": "12_set_attribute.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2g-12-set-attribute.py"
+                },
+                {
+                  "label": "13_average_from_list.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2h-13-average-from-list.py"
+                },
+                {
+                  "label": "14_average_from_dict.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2i-14-average-from-dict.py"
+                },
+                {
+                  "label": "15_neuron_two_inputs.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2j-15-neuron-two-inputs.py"
+                },
+                {
+                  "label": "16_neuron_loop.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2k-16-neuron-loop.py"
+                },
+                {
+                  "label": "17_list_of_neurons.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2l-17-list-of-neurons.py"
+                },
+                {
+                  "label": "18_stack_push_pop.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2m-18-stack-push-pop.py"
+                },
+                {
+                  "label": "19_drone_methods_with_init.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2n-19-drone-methods-with-init.py"
+                },
+                {
+                  "label": "20_destructor_camera.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2o-20-destructor-camera.py"
+                },
+                {
+                  "label": "21_destructor_stacks.py",
+                  "url": "files/ai/stage2/ai15/mwmktx0p2p-21-destructor-stacks.py"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai016",
+          "code": "AI 016",
+          "semester": 1,
+          "title": "Microprocessors",
+          "instructor": "Dr. Tahseen Ali",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwml7y2q0",
+              "title": "Lec 1",
+              "date": "2026-10-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lec 1.pdf",
+                  "url": "files/ai/stage2/ai016/mwml7y2q0-lec-1.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwml7y2q1",
+              "title": "Lec 2",
+              "date": "2026-10-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lec 2.pdf",
+                  "url": "files/ai/stage2/ai016/mwml7y2q1-lec-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxf30tdm",
+              "title": "L3 ( Memory Transfer )",
+              "date": "2026-12-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "L3 ( Memory Transfer ).pdf",
+                  "url": "files/ai/stage2/ai016/mxf30oht-l3-memory-transfer.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": [
+            {
+              "id": "bmwmlj1im0",
+              "title": "Lab 1 ( Introduction (mov, push, pop) )",
+              "date": "2026-10-01",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LAB WORK.pdf",
+                  "url": "files/ai/stage2/ai016/mwmlj1im1-lab-work.pdf"
+                }
+              ]
+            },
+            {
+              "id": "bmwmlj1im1",
+              "title": "Lab 2 ( Arithmetic operations )",
+              "date": "2026-10-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LAB WORK 2.pdf",
+                  "url": "files/ai/stage2/ai016/mwmlj1im0-lab-work-2.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwszc80t",
+              "title": "Lab 3 ( Flags )",
+              "date": "2026-11-23",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LAB WORK 3.pdf",
+                  "url": "files/ai/stage2/ai016-labs/mwszc59q-lab-work-3.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmx3dmqgk",
+              "title": "Lab 4 ( Logical instructions )",
+              "date": "2026-11-30",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "LAB WORK 4.pdf",
+                  "url": "files/ai/stage2/ai016-labs/mx3dmk7i-lab-work-4.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxf31k4l",
+              "title": "Lab 5 ( Program Control )",
+              "date": "2026-12-08",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "Lab 5 ( Program Control ).pdf",
+                  "url": "files/ai/stage2/ai016-labs/mxf31hk7-lab-5-program-control.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ai017",
+          "code": "AI 017",
+          "semester": 1,
+          "title": "Machine Learning",
+          "instructor": "Dr. Nezar khalaf",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmwmm4ugn0",
+              "title": "ML_Lecture0_Linear_Algebra",
+              "date": "2026-10-07",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ML_Lecture0_Linear_Algebra.pdf",
+                  "url": "files/ai/stage2/ai017/mwmm4ugn0-ml-lecture0-linear-algebra.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmm4ugn1",
+              "title": "ML_Lecture1_Introduction",
+              "date": "2026-10-21",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ML_Lecture1_Introduction.pdf",
+                  "url": "files/ai/stage2/ai017/mwmm4ugn1-ml-lecture1-introduction.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmm4ugn2",
+              "title": "ML_Lecture2_Loading_and_Scaling_Data",
+              "date": "2026-10-28",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ML_Lecture2_Loading_and_Scaling_Data.pdf",
+                  "url": "files/ai/stage2/ai017/mwmm4ugn2-ml-lecture2-loading-and-scaling-data.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmm4ugn3",
+              "title": "ML_Lecture3_Evaluating_Algorithms",
+              "date": "2026-11-04",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ML_Lecture3_Evaluating_Algorithms.pdf",
+                  "url": "files/ai/stage2/ai017/mwmm4ugn3-ml-lecture3-evaluating-algorithms.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmwmm4ugn4",
+              "title": "ML_Lecture4_Linear_Regression",
+              "date": "2026-11-18",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ML_Lecture4_Linear_Regression.pdf",
+                  "url": "files/ai/stage2/ai017/mwmm4ugn4-ml-lecture4-linear-regression.pdf"
+                }
+              ]
+            },
+            {
+              "id": "lmxhr1sfd",
+              "title": "L5 ( Logistic Regression )",
+              "date": "2026-12-09",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "ML_Lecture5_Logistic_Regression.pdf",
+                  "url": "files/ai/stage2/ai017/mxhr1o9b-ml-lecture5-logistic-regression.pdf"
+                }
+              ]
+            }
+          ],
+          "hasLabs": true,
+          "labs": []
+        },
+        {
+          "id": "ai18",
+          "code": "AI 18",
+          "semester": 1,
+          "title": "جرائم حزب البعث",
+          "instructor": "",
+          "sources": [],
+          "lectures": [
+            {
+              "id": "lmxhuhlgr",
+              "title": "مادة المد",
+              "date": "2026-12-10",
+              "summary": "",
+              "video": "",
+              "files": [
+                {
+                  "label": "جرائم نظام البعث - المقرر المختصر.pdf",
+                  "url": "files/ai/stage2/ai18/mxhuh21f-جرائم-نظام-البعث-المقرر-المختصر.pdf"
+                },
+                {
+                  "label": "‎⁨تلخيص_الحريمه_جرائم_حزب_البعث_⁩.pdf",
+                  "url": "files/ai/stage2/ai18/mxhuhf7m-تلخيص-الحريمه-جرائم-حزب-البعث.pdf"
+                },
+                {
+                  "label": "ملخص الفصل الثاني.pdf",
+                  "url": "files/ai/stage2/ai18/mxhuhi6f-ملخص-الفصل-الثاني.pdf"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "schedule": [
+        {
+          "id": "kmxajdo6s",
+          "semester": 1,
+          "day": 0,
+          "start": "09:00",
+          "end": "11:00",
+          "kind": "lecture",
+          "room": "قاعة 1 صيدلة",
+          "teacher": "Dr. Ahmed saadi",
+          "group": "B",
+          "course": "ai013"
+        },
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "11:00",
+          "end": "13:00",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "teacher": "Dr. Mustafa nuri",
+          "group": "B",
+          "course": "ai017",
+          "id": "kmxajfio4"
+        },
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "09:00",
+          "end": "11:00",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "teacher": "Dr. Mustafa nuri",
+          "group": "A",
+          "course": "ai017",
+          "id": "kmxajgtk8"
+        },
+        {
+          "semester": 1,
+          "day": 0,
+          "start": "11:00",
+          "end": "13:00",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "teacher": "Dr. Ahmed saadi",
+          "group": "A",
+          "course": "ai013",
+          "id": "kmxajii74"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "teacher": "Dr. zaidoon Tariq",
+          "group": "A",
+          "course": "ai15",
+          "id": "kmxby9yyf"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "B",
+          "course": "ai016",
+          "id": "kmxbyatz3"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "B",
+          "course": "ai15",
+          "id": "kmxbyccft"
+        },
+        {
+          "semester": 1,
+          "day": 1,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "A",
+          "course": "ai016",
+          "id": "kmxbycy1f"
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "A",
+          "course": "ai15",
+          "id": "kmxbyed9w"
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "مختبر 1",
+          "group": "B",
+          "course": "ai016",
+          "id": "kmxbyes6z"
+        },
+        {
+          "id": "kmxbygboa",
+          "semester": 1,
+          "day": 2,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "A",
+          "course": "ai016"
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "B",
+          "course": "ai014",
+          "id": "kmxbyiv8o"
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "12:30",
+          "end": "14:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "A",
+          "course": "ai014",
+          "id": "kmxbyk66o"
+        },
+        {
+          "semester": 1,
+          "day": 2,
+          "start": "12:30",
+          "end": "14:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "B",
+          "course": "ai15",
+          "id": "kmxbykqcj"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "A",
+          "course": "ai15",
+          "id": "kmxbylkcb"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "B",
+          "course": "ai017",
+          "id": "kmxbym09y"
+        },
+        {
+          "id": "kmxbymnm9",
+          "semester": 1,
+          "day": 3,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "A",
+          "course": "ai017"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "B",
+          "course": "ai15",
+          "id": "kmxbyniq7"
+        },
+        {
+          "semester": 1,
+          "day": 3,
+          "start": "12:30",
+          "end": "14:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "title": "ارشاد تربوي",
+          "id": "kmxbyogtp"
+        },
+        {
+          "semester": 1,
+          "day": 4,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "A",
+          "course": "ai013",
+          "id": "kmxbyphk6"
+        },
+        {
+          "semester": 1,
+          "day": 4,
+          "start": "08:30",
+          "end": "10:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "B",
+          "course": "ai014",
+          "id": "kmxbypxzk"
+        },
+        {
+          "semester": 1,
+          "day": 4,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "group": "A",
+          "course": "ai014",
+          "id": "kmxbyr6ee"
+        },
+        {
+          "semester": 1,
+          "day": 4,
+          "start": "10:30",
+          "end": "12:30",
+          "kind": "lab",
+          "room": "مختبر 1",
+          "group": "B",
+          "course": "ai013",
+          "id": "kmxbys036"
+        },
+        {
+          "id": "kmxbytho1",
+          "semester": 1,
+          "day": 1,
+          "start": "12:30",
+          "end": "14:30",
+          "kind": "lecture",
+          "room": "قاعة 1",
+          "title": "جرائم حزب البعث"
+        }
+      ],
+      "dates": [
+        {
+          "id": "qmxh67vkr",
+          "kind": "midterm",
+          "date": "2026-12-14",
+          "note": "تم رفع المادة المطلوبة بعنوان ( مادة المد )",
+          "title": "جرائم حزب البعث"
+        },
+        {
+          "id": "qmxh69luf",
+          "kind": "discussion",
+          "date": "2026-12-15",
+          "note": "بريزنتيشن للكودات بعد التعديل",
+          "course": "ai15"
+        },
+        {
+          "id": "qmxh6b37x",
+          "kind": "midterm",
+          "date": "2026-12-16",
+          "note": "مد بمحاضرة 1٫2٫3٫4 نظري فقط \nالكودات ما داخلة\nالحاسبة مسموحة",
+          "course": "ai017"
+        },
+        {
+          "id": "qmxh6d77j",
+          "kind": "midterm",
+          "date": "2026-12-17",
+          "note": "امتحان بمادة العملي كل المحاضرات العملي المرفوعة \nبالاضافة الى كود الbackprobigation الي كتبناه بأخر مختبر",
+          "course": "ai013"
+        },
+        {
+          "kind": "quiz",
+          "date": "2026-12-13",
+          "note": "كوز بالمحاضرة النظري (CNN)\nملاحظة المحاضرة سيتم رفعها قريباً",
+          "course": "ai013",
+          "id": "qmxh6ej07"
+        },
+        {
+          "kind": "quiz",
+          "date": "2026-12-17",
+          "note": "كوز بمحاضرة 8 نظري ( Tree )\nالخوارزميات والكودات محذوفة",
+          "course": "ai014",
+          "id": "qmxhrqjsv"
+        }
+      ]
+    },
+    {
+      "id": "stage3",
+      "name": "Stage 3",
+      "color": "green",
+      "courses": []
+    },
+    {
+      "id": "stage4",
+      "name": "Stage 4",
+      "color": "purple",
+      "courses": []
+    }
+  ],
+  "announcements": []
+}
