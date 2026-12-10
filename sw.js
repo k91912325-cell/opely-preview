@@ -10,11 +10,13 @@
    (Save for offline, and every file a student opens). This helper
    only reads from there when there is no internet.
    ===================================================================== */
-const SHELL = "opely-shell-v4";
+const SHELL = "opely-shell-v5";
 const FILES = "opely-files";
 // Loaded straight away, so Opely opens offline even before a page has used them
 const FIRST = [
-  "./", "index.html", "style.css", "emerald.css", "lang.js", "icons.js", "viewer.js", "catalog.json",
+  "./", "index.html", "style.css", "emerald.css", "fonts.css",
+  "fonts/plex-arabic-400-arabic.woff2", "fonts/plex-arabic-400-latin.woff2", "fonts/plex-arabic-600-arabic.woff2", "fonts/plex-arabic-600-latin.woff2",
+  "fonts/plex-arabic-700-arabic.woff2", "fonts/plex-arabic-700-latin.woff2", "lang.js", "icons.js", "viewer.js", "catalog.json",
   "icon.svg", "icon-180.png", "icon-192.png", "manifest.webmanifest",
   "lib/pdfjs/pdf.min.mjs", "lib/pdfjs/pdf.worker.min.mjs", "lib/pdfjs/pdf_viewer.min.mjs", "lib/pdfjs/pdf_viewer.min.css",
   "lib/highlight.min.js", "lib/jszip.min.js"

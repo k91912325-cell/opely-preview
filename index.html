@@ -33,8 +33,11 @@ html[data-theme="dark"] { background: #061411; }
 <meta name="apple-mobile-web-app-title" content="Opely">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css?v=51">
-<link rel="stylesheet" href="emerald.css?v=6"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
-<script src="lang.js?v=54"></script>
+<link rel="preload" href="fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-arabic-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=1"><!-- IBM Plex Sans Arabic, served from this site -->
+<link rel="stylesheet" href="emerald.css?v=11"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
+<script src="lang.js?v=55"></script>
 <script src="icons.js?v=52"></script>
 <script src="viewer.js?v=51"></script>
 <!-- local test: toy content, only on your own computer (localhost). It does nothing on the real site. -->
@@ -552,6 +555,7 @@ function showLessons() {
 const LIBRARY_KEY = "opely-library";
 const OWN_LIMIT = 50 * 1024 * 1024; // the largest file a student can add (50 MB)
 let libraryFolder = "";             // the folder shown on the library page ("" = everything)
+let thumbUrls = [];                 // previews of the student's own pictures, let go when the page is drawn again
 function libraryData() {
   try {
     const data = JSON.parse(localStorage.getItem(LIBRARY_KEY));
@@ -625,12 +629,65 @@ function askText(title, value, placeholder) {
     backdrop.querySelector("#askedText").focus();
   });
 }
+// Folders have a colour and an icon, picked by the student
+const FOLDER_COLORS = ["emerald", "teal", "blue", "violet", "pink", "orange", "amber", "slate"];
+const FOLDER_ICONS = ["folder", "book", "flask", "code", "notebook", "doc", "school", "cpu", "shield", "sparkles", "picture", "layers"];
+const folderColor = folder => FOLDER_COLORS.includes(folder.color) ? folder.color : "emerald";
+const folderIcon = folder => FOLDER_ICONS.includes(folder.icon) ? folder.icon : "folder";
+// The folder sheet: a name, a colour and an icon. Resolves with { name, color, icon }, { delete: true }, or null.
+function folderSheet(folder) {
+  return new Promise(resolve => {
+    const color = folder ? folderColor(folder) : FOLDER_COLORS[libraryData().folders.length % FOLDER_COLORS.length];
+    const shape = folder ? folderIcon(folder) : "folder";
+    const title = folder ? t("Edit folder") : t("New folder");
+    const backdrop = document.createElement("div");
+    backdrop.className = "sheet-backdrop";
+    backdrop.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(title)}">
+      <form class="note-box folder-form">
+        <div class="folder-preview fc-${color}"><span class="folder-card-icon">${icon(shape)}</span><b>${esc(folder ? folder.name : t("New folder"))}</b></div>
+        <input type="text" id="folderName" value="${esc(folder ? folder.name : "")}" placeholder="${t("Final exams, Projects…")}" autocomplete="off" maxlength="40" aria-label="${t("Folder name")}">
+        <p class="folder-form-label">${t("Colour")}</p>
+        <div class="swatches" role="radiogroup" aria-label="${t("Colour")}">${FOLDER_COLORS.map(name => `<button type="button" class="swatch fc-${name}" role="radio" data-color="${name}" aria-checked="${name === color}" aria-label="${t(name)}"></button>`).join("")}</div>
+        <p class="folder-form-label">${t("Icon")}</p>
+        <div class="icon-picks" role="radiogroup" aria-label="${t("Icon")}">${FOLDER_ICONS.map(name => `<button type="button" class="icon-pick" role="radio" data-icon="${name}" aria-checked="${name === shape}">${icon(name)}</button>`).join("")}</div>
+        <div class="note-actions">${folder ? `<button type="button" class="move-button folder-delete">${icon("trash")}${t("Delete folder")}</button>` : `<button type="button" class="move-button ask-cancel">${t("Cancel")}</button>`}<button type="submit" class="button">${t(folder ? "Save" : "Create")}</button></div>
+      </form></div>`;
+    const preview = backdrop.querySelector(".folder-preview");
+    const field = backdrop.querySelector("#folderName");
+    let picked = { color: color, icon: shape };
+    const close = answer => { backdrop.classList.add("closing"); setTimeout(() => backdrop.remove(), 250); resolve(answer); };
+    backdrop.addEventListener("click", event => { if (event.target === backdrop) close(null); });
+    const cancel = backdrop.querySelector(".ask-cancel");
+    if (cancel) cancel.addEventListener("click", () => close(null));
+    const remove = backdrop.querySelector(".folder-delete");
+    if (remove) remove.addEventListener("click", () => close({ delete: true }));
+    field.addEventListener("input", () => { preview.querySelector("b").textContent = field.value.trim() || (folder ? folder.name : t("New folder")); });
+    backdrop.querySelectorAll(".swatch").forEach(button => button.addEventListener("click", () => {
+      picked.color = button.dataset.color;
+      backdrop.querySelectorAll(".swatch").forEach(other => other.setAttribute("aria-checked", other === button));
+      preview.className = "folder-preview fc-" + picked.color;
+    }));
+    backdrop.querySelectorAll(".icon-pick").forEach(button => button.addEventListener("click", () => {
+      picked.icon = button.dataset.icon;
+      backdrop.querySelectorAll(".icon-pick").forEach(other => other.setAttribute("aria-checked", other === button));
+      preview.querySelector(".folder-card-icon").innerHTML = icon(picked.icon);
+    }));
+    backdrop.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = field.value.trim();
+      if (!name) { field.focus(); return; }
+      close({ name: name, color: picked.color, icon: picked.icon });
+    });
+    document.body.append(backdrop);
+    if (!folder) field.focus();
+  });
+}
 // A new folder: asked for, added, and its id returned (or null)
 async function newFolder() {
-  const name = await askText(t("New folder"), "", t("Final exams, Projects…"));
-  if (!name) return null;
+  const answer = await folderSheet(null);
+  if (!answer || !answer.name) return null;
   const data = libraryData();
-  const folder = { id: newId(), name: name };
+  const folder = { id: newId(), name: answer.name, color: answer.color, icon: answer.icon };
   data.folders.push(folder);
   saveLibrary(data);
   return folder.id;
@@ -698,9 +755,24 @@ function showLibrary() {
   if (libraryFolder && !data.folders.some(folder => folder.id === libraryFolder)) libraryFolder = "";
   const shown = data.items.filter(item => !libraryFolder || item.folder === libraryFolder);
   const folderName = id => (data.folders.find(folder => folder.id === id) || {}).name || "";
-  const chips = [`<button type="button" class="chip${libraryFolder ? "" : " is-on"}" data-folder="" aria-pressed="${!libraryFolder}">${t("All")}<small>${data.items.length}</small></button>`]
-    .concat(data.folders.map(folder => `<button type="button" class="chip${libraryFolder === folder.id ? " is-on" : ""}" data-folder="${esc(folder.id)}" aria-pressed="${libraryFolder === folder.id}">${icon("folder")}${esc(folder.name)}<small>${data.items.filter(item => item.folder === folder.id).length}</small></button>`),
-      [`<button type="button" class="chip chip-add" id="addFolder">${icon("plus")}${t("New folder")}</button>`]);
+  const countIn = id => data.items.filter(item => item.folder === id).length;
+  const openFolder = data.folders.find(folder => folder.id === libraryFolder);
+  const folders = openFolder
+    ? `<section class="folder-head fc-${folderColor(openFolder)}">
+        <span class="folder-top"><button type="button" class="folder-back" data-folder="">${icon("back")}${t("All")}</button></span>
+        <span class="folder-card-icon">${icon(folderIcon(openFolder))}</span>
+        <span class="grow"><b>${esc(openFolder.name)}</b><small>${t("{n} items", { n: countIn(openFolder.id) })}</small></span>
+        <button type="button" class="folder-edit" id="folderMore" aria-label="${t("Edit folder")}">${icon("pencil")}</button>
+      </section>`
+    : `<h2 class="section-label">${t("Folders")}</h2>
+      <div class="folder-grid">${data.folders.map(folder => `<button type="button" class="folder-card fc-${folderColor(folder)}" data-folder="${esc(folder.id)}">
+          <span class="folder-card-icon">${icon(folderIcon(folder))}</span><b>${esc(folder.name)}</b><small>${t("{n} items", { n: countIn(folder.id) })}</small></button>`).join("")}
+        <button type="button" class="folder-card folder-new" id="addFolder"><span class="folder-card-icon">${icon("plus")}</span><b>${t("New folder")}</b></button></div>
+      ${data.items.length ? `<h2 class="section-label">${t("Everything saved")}</h2>` : ""}`;
+  const isPicture = item => item.kind !== "lecture" && (fileType(item.name || item.url || "") || {}).kind === "image";
+  const thumb = item => isPicture(item)
+    ? `<span class="recent-icon small thumb">${icon("picture")}<img alt="" loading="lazy" decoding="async"${item.kind === "own" ? ` data-own="${esc(item.id)}"` : ` src="${esc(item.url)}"`} onerror="this.remove()"></span>`
+    : `<span class="recent-icon small${item.kind === "own" ? " is-own" : ""}">${icon(libraryIcon(item))}</span>`;
   const owns = data.items.filter(item => item.kind === "own");
   app.innerHTML = `
     <h1 class="visually-hidden">${t("My library")}</h1>
@@ -711,12 +783,10 @@ function showLibrary() {
       <label class="button add-files">${icon("upload")}${t("Add files")}<input type="file" id="ownFiles" multiple hidden
         accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.md,.py,.java,.c,.cpp,.js,.html,.css,.json,.ipynb,.csv,application/pdf,image/*,text/*"></label>
     </section>
-    <div class="chips" role="group" aria-label="${t("Folders")}">${chips.join("")}</div>
-    ${libraryFolder ? `<div class="folder-tools"><span class="folder-title">${icon("folder")}${esc(folderName(libraryFolder))}</span>
-      <button type="button" class="move-button" id="folderMore">${t("Edit folder")}</button></div>` : ""}
+    ${folders}
     ${shown.length ? `<ul class="group library-list">${shown.map(item => `<li class="library-row">
         <a class="row" href="${esc(item.address)}">
-          <span class="recent-icon small${item.kind === "own" ? " is-own" : ""}">${icon(libraryIcon(item))}</span>
+          ${thumb(item)}
           <span class="grow"><span class="library-title">${esc(item.title)}</span>
             <span class="secondary small">${[item.kind === "own" ? t("Your file") : item.sub ? "<bdi>" + esc(item.sub) + "</bdi>" + (item.detail ? SEP + esc(item.detail) : "") : "",
               item.kind === "own" ? "<bdi>" + sizeText(item.size) + "</bdi>" : "", !libraryFolder && item.folder ? esc(folderName(item.folder)) : ""].filter(Boolean).join(SEP)}</span></span></a>
@@ -725,8 +795,21 @@ function showLibrary() {
          <p class="secondary small">${t("Save lectures and files with the bookmark button, or add your own files.")}</p></div>`}
     <p class="status" id="libraryStatus" role="status"></p>`;
   const status = document.getElementById("libraryStatus");
-  app.querySelectorAll(".chip[data-folder]").forEach(chip => chip.addEventListener("click", () => { libraryFolder = chip.dataset.folder; showLibrary(); }));
-  document.getElementById("addFolder").addEventListener("click", async () => { const id = await newFolder(); if (id) { libraryFolder = id; showLibrary(); } });
+  app.querySelectorAll("[data-folder]").forEach(card => card.addEventListener("click", () => { libraryFolder = card.dataset.folder; showLibrary(); window.scrollTo(0, 0); }));
+  const addFolder = document.getElementById("addFolder");
+  if (addFolder) addFolder.addEventListener("click", async () => { const id = await newFolder(); if (id) { libraryFolder = id; showLibrary(); } });
+  // the student's own pictures: small previews, read from this browser
+  thumbUrls.forEach(url => URL.revokeObjectURL(url));
+  thumbUrls = [];
+  app.querySelectorAll("img[data-own]").forEach(async image => {
+    try {
+      const blob = await getOwnFile(image.dataset.own);
+      if (!blob || !image.isConnected) return;
+      const url = URL.createObjectURL(blob);
+      thumbUrls.push(url);
+      image.src = url;
+    } catch (error) { image.remove(); }
+  });
   document.getElementById("ownFiles").addEventListener("change", async event => {
     const files = [...event.target.files];
     if (!files.length) return;
@@ -740,14 +823,15 @@ function showLibrary() {
   });
   const folderMore = document.getElementById("folderMore");
   if (folderMore) folderMore.addEventListener("click", async () => {
-    const choice = await chooseFrom(folderName(libraryFolder), [{ label: t("Rename"), value: "rename" }, { label: t("Delete folder"), value: "delete" }]);
+    const answer = await folderSheet(openFolder);
+    if (!answer) return;
     const fresh = libraryData();
     const folder = fresh.folders.find(entry => entry.id === libraryFolder);
     if (!folder) return;
-    if (choice === "rename") {
-      const name = await askText(t("Rename"), folder.name);
-      if (name) { folder.name = name; saveLibrary(fresh); }
-    } else if (choice === "delete") {
+    if (!answer.delete) {
+      Object.assign(folder, { name: answer.name, color: answer.color, icon: answer.icon });
+      saveLibrary(fresh);
+    } else {
       const sure = await chooseFrom(t("Delete “{name}”? What is in it stays in your library.", { name: folder.name }), [{ label: t("Delete folder"), value: true, danger: true }]);
       if (!sure) return;
       fresh.folders = fresh.folders.filter(entry => entry !== folder);
@@ -3768,7 +3852,7 @@ function countUp(element) {
 // A soft ripple from where the finger touched
 document.addEventListener("pointerdown", event => {
   if (calm() || event.button > 0) return;
-  const host = event.target.closest(".tab, .dock-button, button.primary, .button, .glow-button, a.widget, .home-search, .recent-card, .note-card, .sheet-option, .chip, .add-files");
+  const host = event.target.closest(".tab, .dock-button, button.primary, .button, .glow-button, a.widget, .home-search, .recent-card, .note-card, .sheet-option, .folder-card, .add-files");
   if (!host || host.matches(".is-off, .is-blank")) return;
   let layer = host.querySelector(":scope > .ripple-layer");
   if (!layer) {
