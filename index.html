@@ -36,8 +36,8 @@ html[data-theme="dark"] { background: #061411; }
 <link rel="preload" href="fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=2"><!-- Readex Pro, served from this site -->
-<link rel="stylesheet" href="emerald.css?v=21"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
-<script src="lang.js?v=60"></script>
+<link rel="stylesheet" href="emerald.css?v=22"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
+<script src="lang.js?v=61"></script>
 <script src="icons.js?v=55"></script>
 <script src="viewer.js?v=51"></script>
 <!-- local test: toy content, only on your own computer (localhost). It does nothing on the real site. -->
@@ -449,6 +449,84 @@ function recentStrip() {
       <span class="recent-sub">${recentLine(item)}</span>
       <span class="recent-when">${esc(agoText(item.time))}</span>
     </a>`).join("")}</div>`;
+}
+
+// ----- The home page's Today card: the next class, the nearest exam, and where the student stopped -----
+function todayCard() {
+  const rows = [];
+  const mine = myStage();
+  const dept = mine && departments.find(d => d.id === mine.dept);
+  // My stage's department, from the copy saved on this device (the site is checked afterwards, in refreshMyDepartment)
+  if (dept && !content[dept.id]) { const saved = savedCopy(dept.data); if (saved) { try { useDepartment(dept.id, saved); } catch (error) { /* unreadable: wait for the site */ } } }
+  const stage = dept && content[dept.id] ? (content[dept.id].stages || []).find(s => s.id === mine.stage) : null;
+  if (stage) {
+    // The class on now, or the next one
+    const next = nextClass(dept, stage);
+    if (next) {
+      const info = classInfo(stage, next.item);
+      let kicker, when, state = "";
+      if (next.cancelled) { kicker = t("Cancelled"); when = (next.ahead === 0 ? t("Today") : next.ahead === 1 ? t("Tomorrow") : dayName(next.item.day)) + SEP + clockText(next.item.start); state = "cancelled"; }
+      else if (next.now) { kicker = t("Now"); when = t("Until {time}", { time: clockText(next.item.end) }); state = "now"; }
+      else {
+        kicker = t("Next class");
+        when = next.ahead === 0 ? (next.startsIn <= 60 ? t("In {n} min", { n: next.startsIn }) : t("Today at {time}", { time: clockText(next.item.start) }))
+          : (next.ahead === 1 ? t("Tomorrow") : dayName(next.item.day)) + SEP + clockText(next.item.start);
+        if (next.ahead === 0 && next.startsIn <= 30) state = "soon";
+      }
+      rows.push(`<a class="today-row${state ? " " + state : ""}" href="#${dept.id}-${stage.id}-schedule">
+        <span class="today-icon">${icon("calendar")}</span>
+        <span class="today-text"><span class="today-kicker">${esc(kicker)}</span><span class="today-title">${esc(info.title)}</span>
+          <span class="today-when">${esc(when)}${next.item.room ? SEP + esc(next.item.room) : ""}</span></span>
+        ${chevron()}</a>`);
+    }
+    // The nearest exam or deadline, with how long is left
+    const now = new Date();
+    const coming = comingUp(dept, stage).find(({ item, at }) => !isCancelled(item) && !noNewDate(item) && (at.length <= 10 ? at >= todayText() : new Date(at) > now));
+    if (coming) {
+      const { item, kind, at } = coming;
+      const left = timeUntil(at);
+      const days = Math.round((new Date(item.date + "T00:00") - new Date(todayText() + "T00:00")) / 86400000);
+      const title = kind === "event" ? item.title : t(kind === "final" ? "Final exam" : DATE_KINDS[kind] || "Event") + ": " + dateTitle(stage, item);
+      rows.push(`<a class="today-row" href="#${dept.id}-news-${stage.id}-up">
+        <span class="today-count${days <= 7 ? " soon" : ""}"><b>${left.number}</b><small>${esc(left.unit)}</small></span>
+        <span class="today-text"><span class="today-kicker">${t("Coming up")}</span><span class="today-title">${esc(title)}</span>
+          <span class="today-when">${whenText(at)}</span></span>
+        ${chevron()}</a>`);
+    }
+  }
+  // Where the student stopped
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem(LAST_KEY)); } catch (error) { last = null; }
+  if (last && last.address) rows.push(`<a class="today-row today-continue" href="${esc(last.address)}">
+      <span class="today-icon play">${icon("play")}</span>
+      <span class="today-text"><span class="today-kicker">${t("Continue")}</span><span class="today-title">${esc(last.title)}</span>
+        <span class="today-when"><bdi>${esc(last.course || "")}</bdi>${last.number ? SEP + t(last.lab ? "Lab {n}" : "Lecture {n}", { n: last.number }) : ""}</span></span>
+      <span class="today-go">${t("Open")}</span></a>`);
+  if (!mine) rows.unshift(`<button type="button" class="today-row today-pick" data-pick-stage>
+      <span class="today-icon">${icon("school")}</span>
+      <span class="today-text"><span class="today-title">${t("Pick your stage")}</span><span class="today-when">${t("To see your classes and exams here")}</span></span>
+      ${chevron()}</button>`);
+  if (!rows.length) return "";
+  const date = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
+  return `<section class="today-card" aria-label="${t("Today")}">
+    <div class="today-head"><span class="kicker">${t("Today")}</span><span class="today-date">${esc(date)}</span></div>
+    ${rows.join("")}
+  </section>`;
+}
+
+// The home page's library shortcuts: the folders, then the newest saved things
+function libraryStrip() {
+  const data = libraryData();
+  if (!data.items.length && !data.folders.length) return "";
+  const folders = data.folders.map(folder => `<a class="lib-folder fc-${folderColor(folder)}" href="#library" data-open-folder="${esc(folder.id)}">
+      <span class="lib-folder-icon">${icon(folderIcon(folder))}</span><span class="lib-folder-name">${esc(folder.name)}</span>
+      <small>${t("{n} items", { n: data.items.filter(item => item.folder === folder.id).length })}</small></a>`);
+  const newest = data.items.slice().sort((a, b) => (b.added || 0) - (a.added || 0)).slice(0, 6).map(item => `<a class="recent-card lib-item" href="${esc(item.address)}">
+      <span class="recent-icon${item.kind === "own" ? " is-own" : ""}">${icon(libraryIcon(item))}</span>
+      <span class="recent-title" dir="auto">${esc(item.title)}</span>
+      <span class="recent-sub">${item.kind === "own" ? t(item.photo ? "Photo" : "Your file") : item.sub ? "<bdi>" + esc(item.sub) + "</bdi>" : ""}</span></a>`);
+  return `<div class="section-head"><h2 class="section-label">${t("My library")}</h2><a class="section-more" href="#library" data-open-folder="">${t("See all")}</a></div>
+    <div class="recent-strip lib-strip">${folders.concat(newest).join("")}</div>`;
 }
 
 // ----- Notes: what the student writes about a lecture, kept in this browser only -----
@@ -1572,15 +1650,23 @@ function showDepartments() {
     return `<h2 class="section-label">${esc(manyFaculties || manyUniversities ? heading : t("Departments"))}</h2><div class="widgets depts">${widgets}</div>`;
   }).join("");
 
+  // The greeting follows the time of day, with the student's stage under it
+  const hour = new Date().getHours();
+  const hello = hour >= 5 && hour < 12 ? t("Good morning") : hour >= 12 && hour < 18 ? t("Good afternoon") : t("Good evening");
+  const mineItem = myStageItem(true, false);
   app.innerHTML = `
     <div class="greet">
-      <h1 class="greet-title">${t("Welcome")}</h1>
-      <p class="greet-sub">${t("Let's continue your learning journey ✨")}</p>
+      <h1 class="greet-title">${hello}</h1>
+      <p class="greet-sub">${mineItem ? esc(mineItem.name) : t("Let's continue your learning journey ✨")}</p>
     </div>
     <a class="home-search" href="#search">${icon("search")}<span>${t("Search for a course or department...")}</span></a>
+    ${todayCard()}
     ${recentStrip()}
+    ${libraryStrip()}
     ${sections}
     ${usageCard()}`;
+  app.querySelectorAll("[data-open-folder]").forEach(link => link.addEventListener("click", () => { libraryFolder = link.dataset.openFolder; }));
+  app.querySelectorAll(".today-card [data-pick-stage]").forEach(button => button.addEventListener("click", () => pickMyStage()));
   playUsage();
   tabDock("home");
   refreshUsage();
