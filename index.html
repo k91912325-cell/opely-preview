@@ -41,8 +41,8 @@ html[data-theme="dark"] { background: #061411; }
 <link rel="preload" href="fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=2"><!-- Readex Pro, served from this site -->
-<link rel="stylesheet" href="emerald.css?v=24"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
-<script src="lang.js?v=63"></script>
+<link rel="stylesheet" href="emerald.css?v=25"><!-- the emerald and teal look of the student page; admin.html keeps style.css alone -->
+<script src="lang.js?v=64"></script>
 <script src="icons.js?v=55"></script>
 <script src="viewer.js?v=51"></script>
 <!-- local test: toy content, only on your own computer (localhost). It does nothing on the real site. -->
@@ -3678,7 +3678,7 @@ async function subscribe(setup, topics, permission) {
     if (!subscription) subscription = await inTime(registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }), 30);
     const response = await inTime(fetch(setup.worker.replace(/\/+$/, "") + "/subscribe", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ subscription: subscription.toJSON(), topics: withGroups(topics), lang: lang })
+      body: JSON.stringify({ subscription: subscription.toJSON(), topics: withGroups(topics).concat(reminderTopics()), lang: lang })
     }), 20);
     if (!response.ok) throw ourError("Couldn’t reach Opely’s notifications. Try again later.");
     setSavedNotify({ topics: topics, endpoint: subscription.endpoint, lang: lang });
@@ -3698,6 +3698,18 @@ async function unsubscribe(setup) {
     if (endpoint && setup) await fetch(setup.worker.replace(/\/+$/, "") + "/unsubscribe", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: endpoint }) });
   } catch (error) { /* turned off in this browser anyway */ }
+}
+
+// Reminders, sent by Opely's GitHub job (opely-reminders.yml): before each class, and the evening before exams.
+// The choice travels with the stages as topics: "remind-class-30", "remind-exam".
+const REMIND_KEY = "opely-reminders";
+function savedReminders() {
+  try { const saved = JSON.parse(localStorage.getItem(REMIND_KEY)) || {}; return { lead: [15, 30, 60].includes(saved.lead) ? saved.lead : 0, exams: !!saved.exams }; }
+  catch (error) { return { lead: 0, exams: false }; }
+}
+function reminderTopics() {
+  const saved = savedReminders();
+  return (saved.lead ? ["remind-class-" + saved.lead] : []).concat(saved.exams ? ["remind-exam"] : []);
 }
 
 async function showNotifications() {
@@ -3735,6 +3747,19 @@ async function showNotifications() {
       <div class="chips">${stageList(dept).map(stage => { const topic = dept.id + "-" + stage.id;
         return `<button type="button" class="chip-toggle" data-topic="${esc(topic)}" aria-pressed="${chosen.has(topic)}">${esc(stageName(stage))}</button>`; }).join("")}</div>
     </div>`).join("")}
+    <h2 class="label">${t("Reminders")}</h2>
+    <ul class="group icons reminders${saved ? "" : " off"}">
+      <li><div class="row choice">${tile("calendar", "teal")}<span class="grow">${t("Before each class")}</span>
+        <div class="segments setting-pair four" role="radiogroup" id="remindLead">
+          ${[[0, t("No reminder")], [15, t("{n} min", { n: 15 })], [30, t("{n} min", { n: 30 })], [60, t("1 hour")]].map(([value, words]) =>
+            `<button class="segment" type="button" role="radio" data-lead="${value}" aria-checked="${savedReminders().lead === value}" ${savedReminders().lead === value ? 'aria-current="true"' : ""} ${saved ? "" : "disabled"}>${words}</button>`).join("")}
+        </div></div></li>
+      <li><label class="row switch-row" for="remindExams">${tile("pencil", "orange")}
+        <span class="grow">${t("The evening before an exam")}<br><span class="secondary small">${t("Quizzes, exams, submissions and finals, at 8 PM")}</span></span>
+        <input id="remindExams" type="checkbox" role="switch" ${savedReminders().exams ? "checked" : ""} ${saved ? "" : "disabled"}><span class="switch" aria-hidden="true"></span>
+      </label></li>
+    </ul>
+    <p class="hint-below" id="remindHint">${t(saved ? "Reminders are for the classes of the stages you follow, and your group." : "Turn notifications on to get reminders.")}</p>
     <p class="hint-below" id="notifyMessage" role="status"></p>`;
 
   const toggle = document.getElementById("notifyOn");
@@ -3755,6 +3780,11 @@ async function showNotifications() {
         tell(t("Notifications are off."));
       }
       document.getElementById("notifyState").textContent = t(toggle.checked ? "On" : "Off");
+      // Reminders work only with notifications on
+      const on = !!savedNotify();
+      app.querySelector(".reminders").classList.toggle("off", !on);
+      app.querySelectorAll("[data-lead], #remindExams").forEach(control => { control.disabled = !on; });
+      document.getElementById("remindHint").textContent = t(on ? "Reminders are for the classes of the stages you follow, and your group." : "Turn notifications on to get reminders.");
     } catch (error) {
       toggle.checked = !!savedNotify();
       tell(error.message || String(error), true);
@@ -3764,6 +3794,16 @@ async function showNotifications() {
     }
   }
   toggle.addEventListener("change", apply);
+  // Reminders: saved on the phone, then sent to the helper with the stages
+  const saveReminders = change => {
+    const now = Object.assign(savedReminders(), change);
+    try { localStorage.setItem(REMIND_KEY, JSON.stringify(now)); } catch (error) { /* kept until the page closes */ }
+    app.querySelectorAll("[data-lead]").forEach(button => { const on = Number(button.dataset.lead) === now.lead;
+      button.setAttribute("aria-checked", String(on)); if (on) button.setAttribute("aria-current", "true"); else button.removeAttribute("aria-current"); });
+    if (toggle.checked) apply().then(() => { if (savedNotify()) tell(t(now.lead || now.exams ? "Reminders saved." : "Reminders are off.")); });
+  };
+  app.querySelectorAll("[data-lead]").forEach(button => button.addEventListener("click", () => saveReminders({ lead: Number(button.dataset.lead) })));
+  document.getElementById("remindExams").addEventListener("change", event => saveReminders({ exams: event.target.checked }));
   app.querySelectorAll("[data-topic]").forEach(chip => chip.addEventListener("click", () => {
     const topic = chip.dataset.topic;
     if (chosen.has(topic)) chosen.delete(topic); else chosen.add(topic);

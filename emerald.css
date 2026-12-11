@@ -794,3 +794,8 @@ html[data-palette="aigirl"] { background-color: #160F20; }
 :root[data-palette="aigirl"] .today-card { background: radial-gradient(120% 90% at 100% 0%, rgba(240, 155, 197, 0.18), transparent 60%), var(--surface); }
 :root[data-palette="aigirl"] ::selection { background: rgba(240, 155, 197, 0.4); }
 #greenTheme { width: 100%; border: 0; font: inherit; text-align: start; color: var(--tint); background: none; cursor: pointer; }
+
+/* ---------- Notifications → Reminders ---------- */
+.reminders .row.choice { flex-wrap: wrap; }
+.reminders .segments.four { flex-basis: 100%; margin-top: 8px; }
+.reminders.off { opacity: 0.55; }
